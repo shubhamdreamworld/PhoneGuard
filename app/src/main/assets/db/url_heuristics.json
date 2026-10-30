@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "note": "On-device URL heuristics. Weights add to the lexicon score. Thresholds decide the verdict: score >= likelyScam -> Likely scam; score >= suspicious -> Suspicious; else No red flags. Brand look-alike uses brands_in.json domains with Levenshtein distance <= maxLookalikeDistance on the registrable second-level label, only for labels >= minLookalikeLength characters.",
+  "thresholds": { "suspicious": 4, "likelyScam": 8 },
+  "weights": {
+    "ipLiteralHost": 5,
+    "punycodeHost": 4,
+    "brandLookalike": 6,
+    "brandInHostNotOfficial": 5,
+    "shortener": 2,
+    "suspiciousTld": 3,
+    "apkLink": 6,
+    "manySubdomains": 2,
+    "atSignInUrl": 4,
+    "nonStandardPort": 3,
+    "longUrl": 1,
+    "httpNotHttps": 1,
+    "hasUrl": 1
+  },
+  "maxLookalikeDistance": 2,
+  "minLookalikeLength": 5,
+  "manySubdomainsThreshold": 3,
+  "longUrlLength": 90,
+  "shorteners": [
+    "bit.ly", "tinyurl.com", "t.co", "goo.gl", "is.gd", "cutt.ly", "rb.gy", "shorturl.at", "tiny.cc", "ow.ly", "buff.ly", "rebrand.ly", "t.ly", "s.id", "lnkd.in", "bit.do", "soo.gd", "u.to", "v.gd", "qr.ae", "clck.ru", "shrtco.de", "short.io", "linktr.ee"
+  ],
+  "suspiciousTlds": [
+    "xyz", "top", "icu", "cfd", "click", "link", "buzz", "monster", "rest", "sbs", "cyou", "quest", "live", "online", "site", "website", "space", "fun", "club", "work", "info", "tk", "ml", "ga", "cf", "gq", "zip", "mov", "cam", "lol", "pw", "cc", "ws", "su", "ru", "cn", "vip", "best", "store", "shop", "app"
+  ],
+  "safeTlds": ["gov.in", "nic.in", "ac.in", "edu.in", "res.in", "mil.in"],
+  "multiPartTlds": ["co.in", "gov.in", "nic.in", "ac.in", "org.in", "net.in", "firm.in", "gen.in", "ind.in", "co.uk", "org.uk", "com.au", "co.nz", "com.sg", "com.br"]
+}

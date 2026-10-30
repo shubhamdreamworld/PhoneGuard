@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 1,
+  "note": "Explainable sideload-triage rules. A rule fires when ALL of its conditions hold. Facts are produced by AppFactsBuilder from PackageManager data only. Severity maps to verdict: CRITICAL -> Likely harmful, HIGH -> Suspicious, LOW -> Review. System apps and apps installed from an app store (Play / OEM store) are exempt from the sideload-specific rules by design of the `sideloaded` fact.",
+  "verdictThresholds": {
+    "likelyHarmful": "CRITICAL",
+    "suspicious": "HIGH",
+    "review": "LOW"
+  },
+  "rules": [
+    {
+      "id": "sideload_sms",
+      "severity": "CRITICAL",
+      "harm": "MONEY",
+      "conditions": [
+        {
+          "fact": "sideloaded",
+          "equals": true
+        },
+        {
+          "fact": "permissions",
+          "anyOf": [
+            "android.permission.RECEIVE_SMS",
+            "android.permission.READ_SMS"
+          ]
+        }
+      ],
+      "explanation": {
+        "en": "This app was not installed from an app store and can read incoming SMS, including bank OTPs. This is the exact pattern used by fake bank and KYC apps to steal one-time passwords.",
+        "hi": "यह ऐप किसी ऐप स्टोर से इंस्टॉल नहीं हुआ है और आने वाले SMS (बैंक OTP सहित) पढ़ सकता है। नकली बैंक और KYC ऐप OTP चुराने के लिए ठीक यही तरीका अपनाते हैं।"
+      },
+      "evidence": {
+        "en": "Installed from {installer} · holds {matched}",
+        "hi": "{installer} से इंस्टॉल · {matched} अनुमति"
+      }
+    },
+    {
+      "id": "sideload_notification_listener",
+      "severity": "CRITICAL",
+      "harm": "MONEY",
+      "conditions": [
+        {
+          "fact": "sideloaded",
+          "equals": true
+        },
+        {
+          "fact": "notificationListener",
+          "equals": true
+        }
+      ],
+      "explanation": {
+        "en": "This sideloaded app declares a notification listener, which lets it read the text of every notification, including OTP and UPI alerts.",
+        "hi": "यह साइडलोड किया गया ऐप नोटिफिकेशन लिसनर घोषित करता है, जिससे यह हर नोटिफिकेशन (OTP और UPI अलर्ट सहित) का टेक्स्ट पढ़ सकता है।"
+      },
+      "evidence": {
+        "en": "Installed from {installer} · declares a NotificationListenerService",
+        "hi": "{installer} से इंस्टॉल · NotificationListenerService घोषित"
+      }
+    },
+    {
+      "id": "sideload_accessibility",
+      "severity": "CRITICAL",
+      "harm": "MONEY",
+      "conditions": [
+        {
+          "fact": "sideloaded",
+          "equals": true
+        },
+        {
+          "fact": "accessibilityService",
+          "equals": true
+        }
+      ],
+      "explanation": {
+        "en": "This sideloaded app declares an accessibility service. If enabled it can see everything on screen and tap on your behalf, which is how banking trojans approve payments.",
+        "hi": "यह साइडलोड किया गया ऐप एक्सेसिबिलिटी सर्विस घोषित करता है। सक्षम होने पर यह स्क्रीन पर सब कुछ देख सकता है और आपकी ओर से टैप कर सकता है — बैंकिंग ट्रोजन इसी तरह भुगतान मंज़ूर करते हैं।"
+      },
+      "evidence": {
+        "en": "Installed from {installer} · declares an AccessibilityService",
+        "hi": "{installer} से इंस्टॉल · AccessibilityService घोषित"
+      }
+    },
+    {
+      "id": "sideload_overlay",
+      "severity": "HIGH",
+      "harm": "MONEY",
+      "conditions": [
+        {
+          "fact": "sideloaded",
+          "equals": true
+        },
+        {
+          "fact": "permissions",
+          "anyOf": [
+            "android.permission.SYSTEM_ALERT_WINDOW"
+          ]
+        }
+      ],
+      "explanation": {
+        "en": "This sideloaded app can draw over other apps. Overlays are used to place fake login screens on top of real banking apps.",
+        "hi": "यह साइडलोड किया गया ऐप दूसरे ऐप्स के ऊपर दिखाई दे सकता है। ओवरले का उपयोग असली बैंकिंग ऐप के ऊपर नकली लॉगइन स्क्रीन रखने के लिए किया जाता है।"
+      },
+      "evidence": {
+        "en": "Installed from {installer} · requests SYSTEM_ALERT_WINDOW",
+        "hi": "{installer} से इंस्टॉल · SYSTEM_ALERT_WINDOW अनुरोध"
+      }
+    },
+    {
+      "id": "sideload_device_admin",
+      "severity": "HIGH",
+      "harm": "DEVICE",
+      "conditions": [
+        {
+          "fact": "sideloaded",
+          "equals": true
+        },
+        {
+          "fact": "deviceAdmin",
+          "equals": true
+        }
+      ],
+      "explanation": {
+        "en": "This sideloaded app declares a device administrator component. Device admin makes an app hard to uninstall and can lock or wipe the phone.",
+        "hi": "यह साइडलोड किया गया ऐप डिवाइस एडमिनिस्ट्रेटर घटक घोषित करता है। डिवाइस एडमिन ऐप को अनइंस्टॉल करना मुश्किल बनाता है और फ़ोन को लॉक या वाइप कर सकता है।"
+      },
+      "evidence": {
+        "en": "Installed from {installer} · declares a DeviceAdminReceiver",
+        "hi": "{installer} से इंस्टॉल · DeviceAdminReceiver घोषित"
+      }
+    },
+    {
+      "id": "brand_lookalike_not_store",
+      "severity": "CRITICAL",
+      "harm": "MONEY",
+      "conditions": [
+        {
+          "fact": "fromStore",
+          "equals": false
+        },
+        {
+          "fact": "brandLabelMatch",
+          "equals": true
+        },
+        {
+          "fact": "officialBrandPackage",
+          "equals": false
+        }
+      ],
+      "explanation": {
+        "en": "The app's name looks like an Indian bank, government, courier, KYC or e-challan service, but it was not installed from an app store and is not the official app. Fake 'RTO challan', 'KYC update' and bank apps spread through WhatsApp use exactly this disguise.",
+        "hi": "ऐप का नाम किसी भारतीय बैंक, सरकारी सेवा, कूरियर, KYC या ई-चालान सेवा जैसा दिखता है, लेकिन यह किसी ऐप स्टोर से इंस्टॉल नहीं हुआ और आधिकारिक ऐप नहीं है। WhatsApp से फैलने वाले नकली 'RTO चालान', 'KYC अपडेट' और बैंक ऐप ठीक यही भेष अपनाते हैं।"
+      },
+      "evidence": {
+        "en": "Label \"{label}\" matches brand {brand} · installed from {installer}",
+        "hi": "नाम \"{label}\" ब्रांड {brand} से मेल खाता है · {installer} से इंस्टॉल"
+      }
+    },
+    {
+      "id": "generic_lure_label_not_store",
+      "severity": "HIGH",
+      "harm": "MONEY",
+      "conditions": [
+        {
+          "fact": "fromStore",
+          "equals": false
+        },
+        {
+          "fact": "genericLureLabel",
+          "equals": true
+        },
+        {
+          "fact": "brandLabelMatch",
+          "equals": false
+        }
+      ],
+      "explanation": {
+        "en": "The app's name uses words like bank, KYC, reward, challan or courier but it was not installed from an app store. Genuine services publish their apps on the Play Store.",
+        "hi": "ऐप के नाम में बैंक, KYC, रिवॉर्ड, चालान या कूरियर जैसे शब्द हैं लेकिन यह किसी ऐप स्टोर से इंस्टॉल नहीं हुआ। असली सेवाएँ अपने ऐप Play Store पर प्रकाशित करती हैं।"
+      },
+      "evidence": {
+        "en": "Label \"{label}\" · installed from {installer}",
+        "hi": "नाम \"{label}\" · {installer} से इंस्टॉल"
+      }
+    },
+    {
+      "id": "low_target_sdk",
+      "severity": "LOW",
+      "harm": "DEVICE",
+      "conditions": [
+        {
+          "fact": "system",
+          "equals": false
+        },
+        {
+          "fact": "targetSdk",
+          "lessThan": 26
+        }
+      ],
+      "explanation": {
+        "en": "This app targets Android 7 or older, so it bypasses runtime permission prompts and other protections added since 2017. Legitimate apps are kept up to date.",
+        "hi": "यह ऐप Android 7 या उससे पुराने संस्करण को लक्षित करता है, इसलिए यह 2017 के बाद जोड़े गए रनटाइम अनुमति प्रॉम्प्ट और अन्य सुरक्षा उपायों को बायपास करता है।"
+      },
+      "evidence": {
+        "en": "targetSdkVersion {targetSdk}",
+        "hi": "targetSdkVersion {targetSdk}"
+      }
+    },
+    {
+      "id": "debuggable",
+      "severity": "LOW",
+      "harm": "DEVICE",
+      "conditions": [
+        {
+          "fact": "system",
+          "equals": false
+        },
+        {
+          "fact": "debuggable",
+          "equals": true
+        }
+      ],
+      "explanation": {
+        "en": "This app is built in debug mode. Published apps are never debuggable; this suggests a test build or a repackaged APK.",
+        "hi": "यह ऐप डीबग मोड में बनाया गया है। प्रकाशित ऐप कभी डीबग करने योग्य नहीं होते; यह टेस्ट बिल्ड या दोबारा पैक किए गए APK का संकेत है।"
+      },
+      "evidence": {
+        "en": "android:debuggable = true",
+        "hi": "android:debuggable = true"
+      }
+    },
+    {
+      "id": "new_sideload_with_risk",
+      "severity": "CRITICAL",
+      "harm": "MONEY",
+      "conditions": [
+        {
+          "fact": "sideloaded",
+          "equals": true
+        },
+        {
+          "fact": "installedDaysAgo",
+          "lessThan": 7
+        }
+      ],
+      "requiresAnyRule": [
+        "sideload_sms",
+        "sideload_notification_listener",
+        "sideload_accessibility",
+        "sideload_overlay",
+        "sideload_device_admin",
+        "brand_lookalike_not_store",
+        "generic_lure_label_not_store",
+        "low_target_sdk",
+        "debuggable",
+        "icon_hidden_after_install",
+        "hidden_icon_with_location"
+      ],
+      "explanation": {
+        "en": "This app was sideloaded in the last 7 days and already shows other warning signs. Recently sideloaded apps with these traits are the most common way money is stolen from Indian phones.",
+        "hi": "यह ऐप पिछले 7 दिनों में साइडलोड हुआ है और पहले से ही अन्य चेतावनी संकेत दिखा रहा है। हाल में साइडलोड किए गए ऐसे ऐप भारतीय फ़ोनों से पैसे चोरी होने का सबसे आम तरीका हैं।"
+      },
+      "evidence": {
+        "en": "Installed {installedDaysAgo} day(s) ago from {installer}",
+        "hi": "{installedDaysAgo} दिन पहले {installer} से इंस्टॉल"
+      }
+    },
+    {
+      "id": "icon_hidden_after_install",
+      "severity": "CRITICAL",
+      "harm": "SURVEILLANCE",
+      "conditions": [
+        {
+          "fact": "iconHiddenAfterInstall",
+          "equals": true
+        },
+        {
+          "fact": "system",
+          "equals": false
+        }
+      ],
+      "explanation": {
+        "en": "This app had an icon in your app list when it was installed, and has since removed it. Hiding the icon is the most common way surveillance apps stay out of sight, and almost no ordinary app does it.",
+        "hi": "इस ऐप का आइकन पहले दिखता था और अब हटा दिया गया है। निगरानी ऐप अक्सर ऐसा करते हैं।"
+      },
+      "evidence": {
+        "en": "Icon was visible at install, hidden on a later scan",
+        "hi": "इंस्टॉल पर आइकन था, बाद के स्कैन में छिपा"
+      }
+    },
+    {
+      "id": "hidden_icon_with_location",
+      "severity": "CRITICAL",
+      "harm": "SURVEILLANCE",
+      "conditions": [
+        {
+          "fact": "hiddenLauncher",
+          "equals": true
+        },
+        {
+          "fact": "system",
+          "equals": false
+        },
+        {
+          "fact": "grantedPermissions",
+          "anyOf": [
+            "android.permission.ACCESS_FINE_LOCATION",
+            "android.permission.ACCESS_BACKGROUND_LOCATION"
+          ]
+        }
+      ],
+      "explanation": {
+        "en": "This app has no icon in your app list and is allowed to read your location. Together these mean someone can follow where you go without the app ever appearing on your phone.",
+        "hi": "इस ऐप का आइकन नहीं है और यह आपकी लोकेशन पढ़ सकता है।"
+      },
+      "evidence": {
+        "en": "No launcher icon · location permission granted",
+        "hi": "कोई आइकन नहीं · लोकेशन अनुमति"
+      }
+    }
+  ]
+}

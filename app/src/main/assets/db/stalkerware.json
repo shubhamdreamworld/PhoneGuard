@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "seed": true,
+  "note": "SEED DATABASE. Known stalkerware package names may only be added with a citable public source (e.g. the Coalition Against Stalkerware or a published IOC list) in `source`. v1.0 ships no package entries and relies on the behavioural heuristic below, which is explained to the user as a possibility, never a verdict.",
+  "schema": {
+    "packages": [{ "packageName": "string", "family": "string", "source": "public URL" }],
+    "certs": [{ "certSha256": "hex", "family": "string", "source": "public URL" }]
+  },
+  "packages": [],
+  "certs": [],
+  "heuristic": {
+    "minScore": 4,
+    "weights": {
+      "hiddenLauncherIcon": 2,
+      "deviceAdmin": 1,
+      "accessibilityService": 2,
+      "notificationListener": 1,
+      "locationPermission": 1,
+      "smsPermission": 1,
+      "callLogPermission": 1,
+      "recordAudioPermission": 1,
+      "notFromStore": 1
+    },
+    "description": "Score = sum of weights of matching facts. A score >= minScore yields an ATTENTION finding with HIGH severity and the stalkerware safety guidance. System apps are never scored."
+  }
+}

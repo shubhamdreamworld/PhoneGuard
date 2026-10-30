@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "note": "Plain-language, scope-specific explanations for each dangerous permission group and special access. Replaces the system group name per roadmap 6.3 (Permission manager).",
+  "groups": [
+    {
+      "id": "camera",
+      "name": { "en": "Camera", "hi": "कैमरा" },
+      "permissions": ["android.permission.CAMERA"],
+      "scope": { "en": "Can take photos and record video at any time while the app is open, and in the background if it also has a foreground service.", "hi": "ऐप खुला होने पर कभी भी फ़ोटो ले सकता है और वीडियो रिकॉर्ड कर सकता है।" },
+      "whyItMatters": { "en": "A misused camera permission can silently record you or your surroundings.", "hi": "कैमरा अनुमति के दुरुपयोग से आपको या आपके आस-पास की चुपचाप रिकॉर्डिंग हो सकती है।" }
+    },
+    {
+      "id": "microphone",
+      "name": { "en": "Microphone", "hi": "माइक्रोफ़ोन" },
+      "permissions": ["android.permission.RECORD_AUDIO"],
+      "scope": { "en": "Can record audio, including conversations near the phone.", "hi": "फ़ोन के पास की बातचीत सहित ऑडियो रिकॉर्ड कर सकता है।" },
+      "whyItMatters": { "en": "Stalkerware and spyware use the microphone to listen in.", "hi": "स्टॉकरवेयर और स्पाइवेयर सुनने के लिए माइक्रोफ़ोन का उपयोग करते हैं।" }
+    },
+    {
+      "id": "location",
+      "name": { "en": "Location", "hi": "स्थान" },
+      "permissions": ["android.permission.ACCESS_FINE_LOCATION", "android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_BACKGROUND_LOCATION"],
+      "scope": { "en": "Can know where you are. Background location means it can track you even when you are not using the app.", "hi": "जान सकता है कि आप कहाँ हैं। बैकग्राउंड लोकेशन का मतलब है कि ऐप का उपयोग न करने पर भी यह आपको ट्रैक कर सकता है।" },
+      "whyItMatters": { "en": "Location history reveals home, work and daily routine.", "hi": "लोकेशन इतिहास घर, काम और दिनचर्या उजागर कर देता है।" }
+    },
+    {
+      "id": "contacts",
+      "name": { "en": "Contacts", "hi": "संपर्क" },
+      "permissions": ["android.permission.READ_CONTACTS", "android.permission.WRITE_CONTACTS", "android.permission.GET_ACCOUNTS"],
+      "scope": { "en": "Can read every name and number in your address book.", "hi": "आपकी पता-पुस्तिका का हर नाम और नंबर पढ़ सकता है।" },
+      "whyItMatters": { "en": "Scam apps upload contacts to target your friends and family next.", "hi": "ठगी वाले ऐप आपके दोस्तों और परिवार को अगला निशाना बनाने के लिए संपर्क अपलोड करते हैं।" }
+    },
+    {
+      "id": "sms",
+      "name": { "en": "SMS", "hi": "SMS" },
+      "permissions": ["android.permission.READ_SMS", "android.permission.RECEIVE_SMS", "android.permission.SEND_SMS", "android.permission.RECEIVE_MMS", "android.permission.RECEIVE_WAP_PUSH"],
+      "scope": { "en": "Can read every SMS including bank OTPs, and can send SMS from your number.", "hi": "बैंक OTP सहित हर SMS पढ़ सकता है और आपके नंबर से SMS भेज सकता है।" },
+      "whyItMatters": { "en": "This is the single most abused permission in Indian banking fraud. Only your SMS app should have it.", "hi": "भारतीय बैंकिंग धोखाधड़ी में सबसे ज़्यादा दुरुपयोग इसी अनुमति का होता है। केवल आपके SMS ऐप के पास यह होनी चाहिए।" }
+    },
+    {
+      "id": "phone",
+      "name": { "en": "Phone", "hi": "फ़ोन" },
+      "permissions": ["android.permission.READ_PHONE_STATE", "android.permission.CALL_PHONE", "android.permission.READ_CALL_LOG", "android.permission.WRITE_CALL_LOG", "android.permission.ANSWER_PHONE_CALLS", "android.permission.READ_PHONE_NUMBERS", "android.permission.PROCESS_OUTGOING_CALLS", "android.permission.ADD_VOICEMAIL", "android.permission.USE_SIP", "android.permission.ACCEPT_HANDOVER"],
+      "scope": { "en": "Can see your phone number and call history, and can place calls.", "hi": "आपका फ़ोन नंबर और कॉल इतिहास देख सकता है, और कॉल कर सकता है।" },
+      "whyItMatters": { "en": "Call logs reveal who you talk to; call placing can dial premium numbers.", "hi": "कॉल लॉग बताता है कि आप किससे बात करते हैं; कॉल करने की अनुमति से प्रीमियम नंबर डायल हो सकते हैं।" }
+    },
+    {
+      "id": "storage",
+      "name": { "en": "Files and media", "hi": "फ़ाइलें और मीडिया" },
+      "permissions": ["android.permission.READ_EXTERNAL_STORAGE", "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_MEDIA_IMAGES", "android.permission.READ_MEDIA_VIDEO", "android.permission.READ_MEDIA_AUDIO", "android.permission.ACCESS_MEDIA_LOCATION", "android.permission.MANAGE_EXTERNAL_STORAGE"],
+      "scope": { "en": "Can read your photos, videos, downloads and documents.", "hi": "आपकी फ़ोटो, वीडियो, डाउनलोड और दस्तावेज़ पढ़ सकता है।" },
+      "whyItMatters": { "en": "Photos carry location metadata; documents may contain Aadhaar or PAN scans.", "hi": "फ़ोटो में लोकेशन मेटाडेटा होता है; दस्तावेज़ों में आधार या पैन की स्कैन हो सकती है।" }
+    },
+    {
+      "id": "nearby",
+      "name": { "en": "Nearby devices", "hi": "आस-पास के डिवाइस" },
+      "permissions": ["android.permission.BLUETOOTH_SCAN", "android.permission.BLUETOOTH_CONNECT", "android.permission.BLUETOOTH_ADVERTISE", "android.permission.NEARBY_WIFI_DEVICES", "android.permission.UWB_RANGING"],
+      "scope": { "en": "Can find and connect to Bluetooth and Wi-Fi devices around you.", "hi": "आपके आस-पास के ब्लूटूथ और वाई-फ़ाई डिवाइस खोज और कनेक्ट कर सकता है।" },
+      "whyItMatters": { "en": "Nearby device scans can be used to infer your location indoors.", "hi": "आस-पास के डिवाइस स्कैन से घर के अंदर आपकी लोकेशन का अनुमान लगाया जा सकता है।" }
+    },
+    {
+      "id": "calendar",
+      "name": { "en": "Calendar", "hi": "कैलेंडर" },
+      "permissions": ["android.permission.READ_CALENDAR", "android.permission.WRITE_CALENDAR"],
+      "scope": { "en": "Can read and change your calendar events.", "hi": "आपके कैलेंडर इवेंट पढ़ और बदल सकता है।" },
+      "whyItMatters": { "en": "Calendar spam inserts fake 'security alert' events with scam links.", "hi": "कैलेंडर स्पैम ठगी वाले लिंक के साथ नकली 'सुरक्षा अलर्ट' इवेंट जोड़ता है।" }
+    },
+    {
+      "id": "body_sensors",
+      "name": { "en": "Body sensors and activity", "hi": "शरीर सेंसर और गतिविधि" },
+      "permissions": ["android.permission.BODY_SENSORS", "android.permission.BODY_SENSORS_BACKGROUND", "android.permission.ACTIVITY_RECOGNITION"],
+      "scope": { "en": "Can read heart rate and physical activity data.", "hi": "हृदय गति और शारीरिक गतिविधि डेटा पढ़ सकता है।" },
+      "whyItMatters": { "en": "Health data is sensitive personal data under the DPDP Act.", "hi": "स्वास्थ्य डेटा DPDP अधिनियम के अंतर्गत संवेदनशील व्यक्तिगत डेटा है।" }
+    }
+  ],
+  "specialAccess": [
+    { "id": "overlay", "name": { "en": "Display over other apps", "hi": "अन्य ऐप्स के ऊपर दिखाना" }, "scope": { "en": "Can draw on top of any app, including fake login screens over banking apps.", "hi": "किसी भी ऐप के ऊपर दिख सकता है, जिसमें बैंकिंग ऐप्स के ऊपर नकली लॉगइन स्क्रीन भी शामिल है।" } },
+    { "id": "accessibility", "name": { "en": "Accessibility service", "hi": "एक्सेसिबिलिटी सर्विस" }, "scope": { "en": "Can see everything on screen and perform taps for you.", "hi": "स्क्रीन पर सब कुछ देख सकता है और आपके लिए टैप कर सकता है।" } },
+    { "id": "notification_listener", "name": { "en": "Notification access", "hi": "नोटिफिकेशन एक्सेस" }, "scope": { "en": "Can read the text of every notification, including OTPs and UPI alerts.", "hi": "OTP और UPI अलर्ट सहित हर नोटिफिकेशन का टेक्स्ट पढ़ सकता है।" } },
+    { "id": "device_admin", "name": { "en": "Device admin", "hi": "डिवाइस एडमिन" }, "scope": { "en": "Can lock the phone, wipe data and resist uninstall.", "hi": "फ़ोन लॉक कर सकता है, डेटा मिटा सकता है और अनइंस्टॉल का विरोध कर सकता है।" } },
+    { "id": "install_unknown", "name": { "en": "Install unknown apps", "hi": "अज्ञात ऐप्स इंस्टॉल करना" }, "scope": { "en": "Can install other apps without the Play Store.", "hi": "Play Store के बिना अन्य ऐप्स इंस्टॉल कर सकता है।" } },
+    { "id": "usage_access", "name": { "en": "Usage access", "hi": "उपयोग एक्सेस" }, "scope": { "en": "Can see which apps you use and for how long.", "hi": "देख सकता है कि आप कौन से ऐप कितनी देर इस्तेमाल करते हैं।" } }
+  ]
+}

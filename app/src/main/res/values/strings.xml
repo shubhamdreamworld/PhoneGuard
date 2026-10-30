@@ -1,0 +1,516 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PhoneGuard</string>
+    <string name="share_target_label">Check with PhoneGuard</string>
+    <string name="listener_service_label">PhoneGuard message check</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_apps">Apps</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Generic actions -->
+    <string name="action_allow">Allow</string>
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_export">Export history as JSON</string>
+    <string name="action_get_started">Get started</string>
+    <string name="action_grant">Grant</string>
+    <string name="action_next">Next</string>
+    <string name="action_open_settings">Open settings</string>
+    <string name="action_revoke">Manage</string>
+    <string name="action_scan">Scan</string>
+    <string name="action_skip">Skip</string>
+    <string name="action_verify">Verify</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="days_n">%1$d days</string>
+    <string name="error_no_settings_screen">That settings screen is not available on this device.</string>
+
+    <!-- Trust -->
+    <string name="trust_banner">Your app list never leaves your phone. This app has no internet permission.</string>
+
+    <!-- Onboarding -->
+    <string name="onb1_title">Know what is on your phone</string>
+    <string name="onb1_body">PhoneGuard checks your phone\'s settings and installed apps for the patterns used in scams and spyware, and explains every finding in plain words.</string>
+    <string name="onb1_item1">Screen lock, security updates, developer options, encryption</string>
+    <string name="onb1_item2">Apps installed outside the Play Store that can read OTPs or draw over banking apps</string>
+    <string name="onb1_item3">Which apps hold camera, microphone, location, SMS and contacts access</string>
+    <string name="onb1_item4">Suspicious SMS and WhatsApp messages, checked entirely on your phone</string>
+    <string name="onb2_title">What we never ask for</string>
+    <string name="onb2_body">A genuine security app does not need your secrets. If any app asks for these, it is a scam.</string>
+    <string name="onb2_item1">Your OTP, UPI PIN, ATM PIN or card number</string>
+    <string name="onb2_item2">Your bank or Aadhaar login</string>
+    <string name="onb2_item3">Device administrator or Accessibility access</string>
+    <string name="onb2_item4">Internet access. PhoneGuard has no internet permission at all.</string>
+    <string name="onb2_footer">Everything PhoneGuard learns stays in its own database on this phone. You can export or delete it any time from Settings.</string>
+    <string name="onb3_title">Two optional permissions</string>
+    <string name="onb3_body">Both can be granted later and both work without the internet.</string>
+    <string name="onb3_notifications">Notifications</string>
+    <string name="onb3_notifications_body">To tell you when a scan finds something new. Routine notifications are silent.</string>
+    <string name="onb3_usage">Usage access (optional)</string>
+    <string name="onb3_usage_body">Lets PhoneGuard mark apps you have not opened for 30 days that still hold sensitive permissions.</string>
+    <string name="onb3_query_all">PhoneGuard reads the list of installed apps to evaluate them. That list is processed only on this device.</string>
+
+    <!-- Home -->
+    <string name="home_status_good">Good</string>
+    <string name="home_status_attention">Needs attention</string>
+    <string name="home_status_critical">Critical</string>
+    <string name="home_status_unknown">Not scanned yet</string>
+    <string name="home_never_scanned">Run a scan to check your phone and apps.</string>
+    <string name="home_summary">%1$d need attention · %2$d passed · %3$d unavailable</string>
+    <string name="home_last_scan">Last scan %1$s · %2$d apps</string>
+    <string name="home_scan_now">Scan now</string>
+    <string name="home_check_message">Check a message</string>
+    <string name="home_top_findings">Top findings</string>
+    <string name="home_see_all">See all (%1$d)</string>
+    <string name="home_all_clear_title">No actionable findings</string>
+    <plurals name="home_all_clear_body">
+        <item quantity="one">%1$d app and your device settings were checked against threat database v%2$s. Nothing needs your attention right now.</item>
+        <item quantity="other">%1$d apps and your device settings were checked against threat database v%2$s. Nothing needs your attention right now.</item>
+    </plurals>
+    <string name="home_view_all_checks">View all checks</string>
+    <string name="home_first_scan_title">Start with a scan</string>
+    <string name="home_first_scan_body">The scan runs on your phone only. It reads device settings and app details, never message content or files.</string>
+    <string name="scan_failed">Scan could not finish: %1$s</string>
+    <string name="db_version_line">Threat database v%1$s · built %2$s · %3$d days old</string>
+    <string name="db_version_line_unknown">Threat database v%1$s</string>
+    <string name="db_seed_label">seed database</string>
+
+    <!-- Scan steps -->
+    <string name="scan_step_device">Checking device settings</string>
+    <string name="scan_step_inventory">Reading installed apps</string>
+    <string name="scan_step_apps">Analysing apps</string>
+    <string name="scan_step_trackers">Scanning for tracker SDKs</string>
+    <string name="scan_step_saving">Saving results</string>
+    <string name="notif_scan_running">PhoneGuard scan running</string>
+    <string name="notif_checking_app">Checking a changed app</string>
+
+    <!-- Scan results -->
+    <string name="scan_results_title">All checks</string>
+    <string name="results_empty_title">No results yet</string>
+    <string name="results_empty_body">Run a scan to see every check, including the ones that passed.</string>
+    <string name="results_needs_attention">Needs attention (%1$d)</string>
+    <string name="results_unavailable">Could not be checked (%1$d)</string>
+    <string name="results_unavailable_hint">This device or Android version does not expose this information. Each card explains why and where to look manually.</string>
+    <string name="results_passed">Passed (%1$d)</string>
+
+    <!-- Finding card -->
+    <string name="finding_title">Finding</string>
+    <string name="finding_open_app">App</string>
+    <string name="finding_missing_title">Finding no longer exists</string>
+    <string name="finding_missing_body">It was replaced by a newer scan. Go back and open the latest results.</string>
+    <string name="card_what_we_checked">What we checked</string>
+    <string name="card_what_we_found">What we found</string>
+    <string name="card_why_it_matters">Why it matters</string>
+    <string name="card_fix">Fix</string>
+    <string name="card_verify_again">Verify again</string>
+    <string name="checked_at">Checked %1$s</string>
+    <string name="confidence_pct">confidence %1$d%%</string>
+    <string name="found_unavailable">This could not be read on your device. The reason is listed below.</string>
+    <string name="found_error">The check failed unexpectedly. Try “Verify again”.</string>
+    <string name="verify_resolved">Re-checked: this no longer needs attention.</string>
+    <string name="verify_still_attention">Re-checked: still needs attention.</string>
+    <string name="verify_error">Could not re-run this check.</string>
+    <string name="instructions_root">A rooted phone lets any app with root access read every other app\'s data, including banking apps. If you did not root this phone yourself, have it checked by a technician. Banking apps may refuse to run.</string>
+    <string name="instructions_generic">Follow the evidence above and review the relevant setting manually.</string>
+
+    <!-- Status / severity / harm -->
+    <string name="status_pass">Passed</string>
+    <string name="status_attention">Needs attention</string>
+    <string name="status_unavailable">Unavailable</string>
+    <string name="status_error">Error</string>
+    <string name="status_info">Info</string>
+    <string name="severity_info">Info</string>
+    <string name="severity_low">Low</string>
+    <string name="severity_high">High</string>
+    <string name="severity_critical">Critical</string>
+    <string name="harm_privacy">Privacy</string>
+    <string name="harm_device">Device</string>
+    <string name="harm_money">Money</string>
+
+    <!-- Fix labels -->
+    <string name="fix_open_security_settings">Open security settings</string>
+    <string name="fix_check_for_updates">Check for updates</string>
+    <string name="fix_open_developer_options">Open developer options</string>
+    <string name="fix_manage_unknown_sources">Manage “install unknown apps”</string>
+    <string name="fix_open_accessibility">Open accessibility settings</string>
+    <string name="fix_open_notification_access">Open notification access</string>
+    <string name="fix_manage_overlay">Manage “display over other apps”</string>
+    <string name="fix_instructions">See instructions</string>
+    <string name="fix_open_play_protect">Open Play Protect</string>
+    <string name="fix_open_notification_settings">Open notification settings</string>
+    <string name="fix_update_app">Update PhoneGuard from Play</string>
+    <string name="fix_uninstall">Uninstall</string>
+    <string name="fix_open_app_settings">Open app settings</string>
+    <string name="fix_open_settings">Open settings</string>
+
+    <!-- Checks: screen lock -->
+    <string name="check_screen_lock_title">Screen lock</string>
+    <string name="check_screen_lock_checked">Whether a PIN, pattern, password or biometric lock protects the phone (KeyguardManager).</string>
+    <string name="check_screen_lock_pass">A secure screen lock is set.</string>
+    <string name="check_screen_lock_attention">No secure screen lock is set.</string>
+    <string name="check_screen_lock_why">Without a lock, anyone holding the phone can open UPI and banking apps, read OTPs and change your settings.</string>
+    <!-- security patch -->
+    <string name="check_security_patch_title">Security update age</string>
+    <string name="check_security_patch_checked">The date of the last Android security patch installed on this phone.</string>
+    <string name="check_security_patch_pass">The security patch is less than 90 days old.</string>
+    <string name="check_security_patch_attention">The security patch is older than 90 days.</string>
+    <string name="check_security_patch_why">Each monthly patch closes publicly known holes. Older than a year means known exploits work against this phone.</string>
+    <!-- os version -->
+    <string name="check_os_version_title">Android version</string>
+    <string name="check_os_version_checked">The Android version and API level of this phone.</string>
+    <string name="check_os_version_pass">This Android version still receives security bulletins.</string>
+    <string name="check_os_version_attention">Android 10 or older no longer receives security updates from Google.</string>
+    <string name="check_os_version_why">Unsupported versions never get fixes, so every newly found weakness stays open.</string>
+    <!-- developer options -->
+    <string name="check_dev_options_title">Developer options</string>
+    <string name="check_dev_options_checked">Whether developer options are switched on.</string>
+    <string name="check_dev_options_pass">Developer options are off.</string>
+    <string name="check_dev_options_attention">Developer options are on.</string>
+    <string name="check_dev_options_why">Scammers on “remote support” calls ask victims to enable this so they can install apps or mirror the screen.</string>
+    <!-- usb debugging -->
+    <string name="check_usb_debugging_title">USB debugging</string>
+    <string name="check_usb_debugging_checked">Whether ADB (USB debugging) is enabled.</string>
+    <string name="check_usb_debugging_pass">USB debugging is off.</string>
+    <string name="check_usb_debugging_attention">USB debugging is on.</string>
+    <string name="check_usb_debugging_why">With debugging on, a computer or charging kiosk you plug into can install apps and read data without further prompts.</string>
+    <!-- unknown sources -->
+    <string name="check_unknown_sources_title">Apps allowed to install other apps</string>
+    <string name="check_unknown_sources_checked">Which user apps have the “install unknown apps” permission switched on.</string>
+    <string name="check_unknown_sources_pass">No user app is allowed to install other apps.</string>
+    <string name="check_unknown_sources_attention">These apps can install APK files without the Play Store.</string>
+    <string name="check_unknown_sources_why">Fake bank and RTO apps arrive as APK files through WhatsApp or a browser. Keeping this off for messaging apps blocks that route.</string>
+    <!-- encryption -->
+    <string name="check_encryption_title">Storage encryption</string>
+    <string name="check_encryption_checked">Whether the phone\'s storage is encrypted (DevicePolicyManager).</string>
+    <string name="check_encryption_pass">Storage is encrypted.</string>
+    <string name="check_encryption_attention">Storage is not encrypted.</string>
+    <string name="check_encryption_why">Without encryption, a lost or stolen phone gives up photos, documents and app data to anyone with a cable.</string>
+    <!-- accessibility -->
+    <string name="check_accessibility_title">Accessibility services</string>
+    <string name="check_accessibility_checked">Which non-system apps have an accessibility service enabled.</string>
+    <string name="check_accessibility_pass">No third-party accessibility service is enabled.</string>
+    <string name="check_accessibility_attention">These third-party apps have accessibility access.</string>
+    <string name="check_accessibility_why">An accessibility service can read everything on screen and tap for you. Banking trojans use it to approve payments. Only keep it for apps you truly need (screen readers, automation you set up yourself).</string>
+    <!-- device admin -->
+    <string name="check_device_admin_title">Device administrators</string>
+    <string name="check_device_admin_checked">Which non-system apps are active device administrators.</string>
+    <string name="check_device_admin_pass">No third-party device administrator is active.</string>
+    <string name="check_device_admin_attention">These third-party apps are device administrators.</string>
+    <string name="check_device_admin_why">A device admin app can lock or wipe the phone and resist uninstall. Normal apps, including security apps, do not need it.</string>
+    <!-- notification listeners -->
+    <string name="check_notif_listeners_title">Notification access</string>
+    <string name="check_notif_listeners_checked">Which non-system apps can read all notifications.</string>
+    <string name="check_notif_listeners_pass">No third-party app has notification access.</string>
+    <string name="check_notif_listeners_attention">These third-party apps can read every notification, including OTPs.</string>
+    <string name="check_notif_listeners_why">Notification access exposes the text of bank, UPI and OTP alerts. Keep it only for apps you trust completely (for example a smartwatch companion).</string>
+    <!-- overlay -->
+    <string name="check_overlay_title">Display over other apps</string>
+    <string name="check_overlay_checked">Which user apps are allowed to draw over other apps.</string>
+    <string name="check_overlay_pass">No user app can draw over other apps.</string>
+    <string name="check_overlay_attention">These apps can draw over other apps.</string>
+    <string name="check_overlay_why">Overlays let an app place a fake login box on top of a real banking app. Review the list and switch it off for apps that do not need it.</string>
+    <!-- root -->
+    <string name="check_root_title">Root indicators</string>
+    <string name="check_root_checked">Common su binary locations, test-keys build tags and known root manager apps.</string>
+    <string name="check_root_pass">No root indicators were found.</string>
+    <string name="check_root_attention">Root indicators were found on this phone.</string>
+    <string name="check_root_why">On a rooted phone any app with root can read every other app\'s data. Banking apps may refuse to run.</string>
+    <!-- play protect -->
+    <string name="check_play_protect_title">Google Play Protect</string>
+    <string name="check_play_protect_checked">Whether the Play Protect app-verification switch is on. Android gives no public API for this, so the result is an indirect reading.</string>
+    <string name="check_play_protect_pass">Play Protect app verification appears to be on.</string>
+    <string name="check_play_protect_attention">Play Protect app verification appears to be off.</string>
+    <string name="check_play_protect_why">Play Protect scans installed and sideloaded apps against Google\'s cloud database, which PhoneGuard, being offline, cannot do. Keep it on.</string>
+    <!-- lock screen notifications -->
+    <string name="check_lockscreen_notif_title">Notifications on lock screen</string>
+    <string name="check_lockscreen_notif_checked">Whether notification content, including OTPs, is shown on the lock screen.</string>
+    <string name="check_lockscreen_notif_pass">Sensitive notification content is hidden on the lock screen.</string>
+    <string name="check_lockscreen_notif_attention">Notification content is shown on the lock screen.</string>
+    <string name="check_lockscreen_notif_why">Anyone who picks up the phone can read OTPs and bank alerts without unlocking it. Choose “Show sensitive content only when unlocked”.</string>
+    <!-- db freshness -->
+    <string name="check_db_title">Threat database age</string>
+    <string name="check_db_checked">The build date of the bundled threat and rule database.</string>
+    <string name="check_db_pass">The database is reasonably fresh.</string>
+    <string name="check_db_attention">The database is more than 90 days old.</string>
+    <string name="check_db_why">PhoneGuard has no internet access, so its database only refreshes when you update the app. Update it from the Play Store.</string>
+    <!-- app triage -->
+    <string name="check_app_triage_title">Scam-pattern check</string>
+    <string name="check_app_triage_checked">Install source, requested permissions, special-access components, name and age of this app, evaluated by the bundled scam rules.</string>
+    <string name="check_app_triage_pass">No scam patterns matched.</string>
+    <string name="check_app_triage_attention">The following rules matched.</string>
+    <string name="check_app_triage_why">These combinations are the ones used by fake bank, KYC, RTO and courier apps to steal OTPs and money.</string>
+    <!-- app signature -->
+    <string name="check_app_signature_title">Known-threat match</string>
+    <string name="check_app_signature_checked">The APK hash and package + signing certificate against the bundled signature database.</string>
+    <string name="check_app_signature_pass">No match in the signature database.</string>
+    <string name="check_app_signature_attention">This app matches a known-threat signature.</string>
+    <string name="check_app_signature_why">A signature match means this exact app has been publicly documented as malicious. Uninstall it.</string>
+    <!-- stalkerware -->
+    <string name="check_stalkerware_title">Possible monitoring app</string>
+    <string name="check_stalkerware_checked">Hidden icon, device admin, accessibility, notification access, location, SMS, call-log and microphone permissions, and install source.</string>
+    <string name="check_stalkerware_pass">No monitoring pattern.</string>
+    <string name="check_stalkerware_attention">This app has the combination of traits used by stalkerware.</string>
+    <string name="check_stalkerware_why">Such an app can report your location, messages and calls to someone else. If you suspect someone installed it, be aware they may be notified if it is removed; consider seeking help first (1930, a trusted person, or a women\'s helpline). PhoneGuard never uninstalls anything automatically.</string>
+    <!-- trackers -->
+    <string name="check_trackers_title">Tracker SDKs</string>
+    <string name="check_trackers_checked">Class names inside the app\'s code against the bundled tracker list.</string>
+    <string name="check_trackers_pass">No known tracker SDK found.</string>
+    <string name="check_trackers_attention">Known tracker SDKs are embedded.</string>
+    <string name="check_trackers_why">Embedded SDKs can collect usage and device data for advertising or analytics companies.</string>
+    <!-- generic -->
+    <string name="check_generic_title">Check</string>
+    <string name="check_generic_checked">A device or app property.</string>
+    <string name="check_generic_pass">Passed.</string>
+    <string name="check_generic_attention">Needs attention.</string>
+    <string name="check_generic_why">See the evidence above.</string>
+
+    <!-- Install sources -->
+    <string name="source_play">Google Play</string>
+    <string name="source_oem_store">App store</string>
+    <string name="source_browser">Browser</string>
+    <string name="source_messaging">Messaging app</string>
+    <string name="source_file_manager">File manager</string>
+    <string name="source_package_installer">Sideloaded (package installer)</string>
+    <string name="source_adb">ADB / unknown</string>
+    <string name="source_system">System</string>
+    <string name="source_unknown">Unknown source</string>
+
+    <!-- Apps -->
+    <string name="apps_segment_apps">Apps</string>
+    <string name="apps_segment_permissions">Permissions</string>
+    <string name="apps_search_hint">Search apps</string>
+    <string name="apps_sort">Sort and filter</string>
+    <string name="sort_name">Sort by name</string>
+    <string name="sort_installed">Sort by install date</string>
+    <string name="sort_risk">Sort by risk</string>
+    <string name="show_system_apps">Show system apps</string>
+    <string name="hide_system_apps">Hide system apps</string>
+    <string name="filter_all">All</string>
+    <string name="filter_flagged">Flagged</string>
+    <string name="filter_sideloaded">Sideloaded</string>
+    <string name="filter_special_access">Special access</string>
+    <string name="filter_dangerous">Sensitive permissions</string>
+    <string name="filter_recent">Installed this week</string>
+    <string name="apps_empty_title">No apps to show</string>
+    <string name="apps_empty_no_scan">Run a scan from Home to build the app list.</string>
+    <string name="apps_empty_filter">No app matches this filter.</string>
+    <string name="badge_sideloaded">Sideloaded</string>
+    <string name="badge_trackers">%1$d trackers</string>
+    <string name="badge_unused_30">Not used in 30 days</string>
+    <string name="verdict_likely_harmful">Likely harmful</string>
+    <string name="verdict_suspicious">Suspicious</string>
+    <string name="verdict_review">Review</string>
+    <string name="verdict_none">No red flags</string>
+    <string name="verdict_none_body">None of the bundled scam rules matched this app.</string>
+    <string name="verdict_rules_body">Rules matched. Run a scan to refresh details.</string>
+    <string name="verdict_engine_note">Rule engine, bundled scam_rules database. Explainable, deterministic, offline.</string>
+    <string name="permissions_intro">Pick a permission to see which apps hold it, what it really allows, and which of those apps you have not used recently.</string>
+    <string name="apps_with_access">%1$d apps</string>
+
+    <!-- App detail -->
+    <string name="app_missing_title">App not found</string>
+    <string name="app_missing_body">It may have been uninstalled. Run a scan to refresh the list.</string>
+    <string name="detail_verdict">Scam-pattern verdict</string>
+    <string name="detail_findings">Findings for this app</string>
+    <string name="detail_install_info">Install details</string>
+    <string name="detail_source">Install source</string>
+    <string name="detail_sideloaded">Sideloaded</string>
+    <string name="detail_version">Version</string>
+    <string name="detail_installed">First installed</string>
+    <string name="detail_updated">Last updated</string>
+    <string name="detail_target_sdk">Target SDK</string>
+    <string name="detail_debuggable">Debuggable</string>
+    <string name="detail_system_app">System app</string>
+    <string name="detail_signer">Signer SHA-256</string>
+    <string name="detail_dangerous_permissions">Sensitive permissions granted</string>
+    <string name="detail_no_dangerous">No sensitive permission is granted.</string>
+    <string name="detail_special_access">Special access declared</string>
+    <string name="detail_no_special">None declared.</string>
+    <string name="detail_special_note">“Declared” means the app contains the component; whether it is switched on is shown in the device checks.</string>
+    <string name="detail_trackers">Tracker SDKs</string>
+    <string name="trackers_not_scanned">Not scanned yet.</string>
+    <string name="trackers_scanned_at">%1$d found · scanned %2$s</string>
+    <string name="detail_history">History</string>
+
+    <!-- Permission group -->
+    <string name="usage_access_hint">Grant Usage access to see which of these apps you have not opened in 30 days.</string>
+    <string name="perm_empty_title">No app holds this permission</string>
+    <string name="perm_empty_body">Good. Nothing to review here.</string>
+
+    <!-- History -->
+    <string name="history_tab_scans">Scans</string>
+    <string name="history_tab_changes">Changes</string>
+    <string name="history_tab_messages">Message checks</string>
+    <string name="history_empty_scans">No scans yet</string>
+    <string name="history_empty_scans_body">Each scan run will appear here with the database version it used.</string>
+    <string name="history_empty_changes">No changes recorded</string>
+    <string name="history_empty_changes_body">App installs, removals, permission changes and new or resolved findings will appear here.</string>
+    <string name="history_empty_messages">No messages checked</string>
+    <string name="history_empty_messages_body">Share a suspicious SMS or WhatsApp message to PhoneGuard, or paste it on the Check a message screen.</string>
+    <string name="run_summary">%1$d apps · %2$d need attention · %3$d passed · %4$d unavailable</string>
+    <string name="run_cancelled">Cancelled</string>
+    <string name="run_failed">Failed</string>
+    <string name="run_running">Running…</string>
+    <string name="run_diff">%1$d new · %2$d resolved</string>
+    <string name="trigger_manual">Manual</string>
+    <string name="trigger_scheduled">Scheduled</string>
+    <string name="trigger_on_install">On install</string>
+    <string name="event_app_installed">App installed</string>
+    <string name="event_app_removed">App removed</string>
+    <string name="event_app_updated">App updated</string>
+    <string name="event_permission_granted">Permission granted</string>
+    <string name="event_permission_revoked">Permission revoked</string>
+    <string name="event_finding_new">New finding</string>
+    <string name="event_finding_resolved">Finding resolved</string>
+    <string name="event_scan_completed">Scan completed</string>
+    <string name="event_scan_completed_detail">%1$d apps checked · database v%2$s</string>
+    <string name="event_db_version">Threat database</string>
+    <string name="event_db_version_detail">Now using database v%1$s</string>
+    <string name="export_ok">History exported.</string>
+    <string name="export_error">Export failed.</string>
+
+    <!-- Smishing -->
+    <string name="smishing_title">Check a message</string>
+    <string name="smishing_intro">Paste an SMS, WhatsApp message or link. The check runs on this phone; nothing is uploaded.</string>
+    <string name="smishing_hint">Paste the message here…</string>
+    <string name="smishing_check">Check message</string>
+    <string name="smishing_verdict_scam">Likely scam</string>
+    <string name="smishing_verdict_suspicious">Suspicious</string>
+    <string name="smishing_verdict_clean">No red flags</string>
+    <string name="smishing_score">Risk score %1$d</string>
+    <string name="smishing_no_cues">No scam cues were found in the text or links.</string>
+    <string name="smishing_links_found">Links found</string>
+    <string name="smishing_advice">Do not tap the link, do not share any OTP, and do not install any app it asks for. Call your bank on the number printed on your card.</string>
+    <string name="smishing_clean_caveat">No red flags does not mean safe: this checker only knows the patterns in its bundled lists. Still verify the sender before acting.</string>
+    <string name="smishing_privacy_note">PhoneGuard keeps only a short preview and a hash of checked messages in its local history, never the full text.</string>
+    <string name="listener_advisory_title">PhoneGuard: %1$s message</string>
+    <string name="report_title">Report fraud</string>
+    <string name="report_body">If you lost money or shared an OTP, report within the first hour: call the national cybercrime helpline 1930, or file on cybercrime.gov.in. Report fraud calls and messages on Chakshu (sancharsaathi.gov.in).</string>
+    <string name="report_call_1930">Call 1930</string>
+    <string name="report_portals">Portals: cybercrime.gov.in · sancharsaathi.gov.in (Chakshu). PhoneGuard has no internet access, so open them in your browser.</string>
+    <string name="cue_ip_literal">Link points to a raw IP address instead of a name</string>
+    <string name="cue_punycode">Link uses look-alike international characters (punycode)</string>
+    <string name="cue_brand_lookalike">Domain looks like a known brand but is misspelt</string>
+    <string name="cue_brand_in_host">Brand name inside a domain that is not the official one</string>
+    <string name="cue_shortener">Shortened link hides the real destination</string>
+    <string name="cue_suspicious_tld">Domain ending often used by scam sites</string>
+    <string name="cue_apk_link">Link to an APK file (app installer)</string>
+    <string name="cue_many_subdomains">Unusually many sub-domains</string>
+    <string name="cue_at_sign">“@” in link hides the real site</string>
+    <string name="cue_port">Non-standard port in link</string>
+    <string name="cue_long_url">Very long link</string>
+    <string name="cue_http">Unencrypted http link</string>
+    <string name="cue_has_url">Contains a link</string>
+    <string name="cue_combo_otp">Asks for OTP/PIN together with urgency or a block threat</string>
+    <string name="cue_combo_link">Link combined with a KYC, blocking, prize or government lure</string>
+    <string name="cue_safe_hint">Contains “do not share” wording typical of genuine alerts (reduces score)</string>
+
+    <!-- Settings -->
+    <string name="settings_scan">Scanning</string>
+    <string name="settings_scheduled_scan">Daily scheduled scan</string>
+    <string name="settings_scheduled_scan_body">Runs once a day when the battery is not low. No network needed.</string>
+    <string name="settings_scan_time">Preferred time: %1$s</string>
+    <string name="settings_notifications">Notify about new findings</string>
+    <string name="settings_notifications_body">Only when a scan finds something new. Critical findings use a high-priority channel; everything else is silent.</string>
+    <string name="settings_system_notifications">System notification settings</string>
+    <string name="settings_protection">Protection</string>
+    <string name="settings_listener">Check incoming messages automatically</string>
+    <string name="settings_listener_body_off">Optional. Runs the scam check on SMS and chat notifications. Requires Notification access, explained before enabling.</string>
+    <string name="settings_listener_body_on">Notification access is granted. Turn off here to stop checking.</string>
+    <string name="settings_usage_access">Usage access</string>
+    <string name="settings_usage_granted">Granted. “Not used in 30 days” badges are shown.</string>
+    <string name="settings_usage_not_granted">Not granted. Optional, enables “not used in 30 days” badges.</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_dynamic_color">Dynamic colour</string>
+    <string name="settings_dynamic_color_body">Use your wallpaper colours (Android 12+).</string>
+    <string name="settings_language">Language</string>
+    <string name="lang_system">System</string>
+    <string name="lang_en">English</string>
+    <string name="lang_hi">हिन्दी</string>
+    <string name="settings_data">Data</string>
+    <string name="settings_database">Threat database</string>
+    <string name="settings_database_body">v%1$s · built %2$s · %3$d days old</string>
+    <string name="settings_retention">Keep history for %1$d days</string>
+    <string name="settings_privacy">Privacy statement</string>
+    <string name="settings_privacy_body">What we read, where it is stored, and what never leaves the phone.</string>
+    <string name="settings_verify_no_internet">Verify: no internet permission</string>
+    <string name="settings_verify_no_internet_body">Opens the system app-info page where you can confirm PhoneGuard has no network access.</string>
+    <string name="settings_delete_all">Delete all local data</string>
+    <string name="settings_delete_all_body">Removes scan history, app inventory, permission history and message checks from this phone.</string>
+    <string name="settings_delete_confirm">This deletes every record PhoneGuard has stored on this phone. There is no copy anywhere else. Continue?</string>
+    <string name="settings_about">About</string>
+    <string name="settings_version">PhoneGuard %1$s (%2$d)</string>
+    <string name="settings_about_body">Local-only Android security manager for India. No internet permission, no analytics, no accounts. Built with Kotlin and Jetpack Compose.</string>
+    <string name="settings_licences">Open-source licences</string>
+    <string name="settings_report_problem">Report cyber fraud: 1930</string>
+    <string name="settings_report_problem_body">National cybercrime helpline. Also cybercrime.gov.in and Chakshu (sancharsaathi.gov.in).</string>
+
+    <!-- Privacy screen -->
+    <string name="privacy_headline">Nothing leaves this phone</string>
+    <string name="privacy_intro">PhoneGuard has no INTERNET permission. Android enforces this: the app cannot open a network connection, so none of the data below can be transmitted by it. You can verify this on the system app-info page.</string>
+    <string name="privacy_what_we_read">What we read</string>
+    <string name="privacy_read_items">• The list of installed apps, their permissions, install source, version and signing certificate\n• The class names inside app files, to detect tracker SDKs\n• Device settings: screen lock, security patch, developer options, encryption, accessibility, device admin, notification access, overlay permission\n• Text you paste or share for the message check, and, only if you opt in, the text of message-app notifications\n• App usage times, only if you grant Usage access</string>
+    <string name="privacy_where_stored">Where it is stored</string>
+    <string name="privacy_stored_body">In PhoneGuard\'s private database on this phone (Room / DataStore). It is excluded from Android backup. Message checks store a hash and a 120-character preview, never the full text.</string>
+    <string name="privacy_never">What we never do</string>
+    <string name="privacy_never_body">• Ask for OTPs, PINs, card numbers or bank logins\n• Request Device Administrator or Accessibility access\n• Read SMS directly (no READ_SMS / RECEIVE_SMS permission)\n• Use analytics, crash reporting or advertising SDKs\n• Uninstall anything automatically</string>
+    <string name="privacy_rights">Your control</string>
+    <string name="privacy_rights_body">Export everything as JSON from History, or delete everything from Settings. Both are instant and local. Processing happens under India\'s DPDP Act on-device only; there is no data fiduciary server.</string>
+
+    <!-- Database info -->
+    <string name="db_info_intro">All detection data ships inside the APK and refreshes only when you update PhoneGuard. There is no download channel by design.</string>
+    <string name="db_info_version">Version</string>
+    <string name="db_info_built">Built</string>
+    <string name="db_info_age">Age</string>
+    <string name="db_info_contents">Contents</string>
+    <string name="db_signatures">Known-threat signatures</string>
+    <string name="db_trackers">Tracker SDK signatures</string>
+    <string name="db_scam_rules">Scam-pattern rules</string>
+    <string name="db_brands">Indian brand list</string>
+    <string name="db_stalkerware">Stalkerware list</string>
+    <string name="db_lexicon">Smishing lexicon terms</string>
+    <string name="db_url_rules">URL heuristics (shorteners + TLDs)</string>
+    <string name="db_permission_texts">Permission explanations</string>
+    <string name="db_entries">%1$d entries</string>
+    <string name="db_entries_seed">%1$d entries (seed database)</string>
+    <string name="db_triage_model">Triage model</string>
+    <string name="db_triage_model_body">v1.0 uses an explainable rule engine (scam_rules.json). An on-device machine-learning model with a “needs review” rejection band is designed as a drop-in replacement for a future release; no model ships in this version and no verdict is guessed.</string>
+    <string name="db_seed_explainer">“Seed database” means the list contains only entries with a citable public source, and in this release that number is zero. PhoneGuard will not invent signatures. Detection in v1.0 relies on the rule engine, the device checks and the tracker list.</string>
+
+    <!-- Licences -->
+    <string name="licences_intro">PhoneGuard is built on the following open-source software.</string>
+    <string name="licences_apache_note">Licensed under the Apache License, Version 2.0. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0.</string>
+
+    <!-- Listener disclosure -->
+    <string name="listener_disclosure_title">Notification access for message checks</string>
+    <string name="listener_disclosure_body">PhoneGuard can run its scam check automatically on new SMS and chat notifications. To do that, Android requires “Notification access”, which technically lets an app read the content of all notifications. Here is exactly what PhoneGuard does with it.</string>
+    <string name="listener_disclosure_does">What it does</string>
+    <string name="listener_disclosure_does_body">• Looks only at notifications from SMS and chat apps\n• Runs the same offline checker you can use by pasting a message\n• Shows an advisory notification if a message looks like a scam\n• Keeps a hash and a short preview of flagged messages only in local history</string>
+    <string name="listener_disclosure_never">What it never does</string>
+    <string name="listener_disclosure_never_body">• Store or forward full message text\n• Read notifications from other apps\n• Send anything anywhere: the app has no internet permission\n• Act on OTPs or dismiss notifications</string>
+    <string name="listener_enable">Continue to Notification access</string>
+    <string name="listener_not_now">Not now</string>
+
+    <!-- Notifications -->
+    <string name="channel_critical">Critical findings</string>
+    <string name="channel_critical_desc">Rare, high-priority alerts about likely harmful apps or settings.</string>
+    <string name="channel_status">Scan status</string>
+    <string name="channel_status_desc">Silent progress and new non-critical findings.</string>
+    <string name="channel_advisory">Message advisories</string>
+    <string name="channel_advisory_desc">Results of automatic message checks (opt-in).</string>
+    <string name="notif_critical_title">Critical finding</string>
+    <string name="notif_attention_title">New finding</string>
+    <plurals name="notif_new_findings">
+        <item quantity="one">%1$d new item needs your attention</item>
+        <item quantity="other">%1$d new items need your attention</item>
+    </plurals>
+</resources>

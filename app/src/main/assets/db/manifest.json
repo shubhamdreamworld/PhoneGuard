@@ -1,0 +1,16 @@
+{
+  "version": "2026.10.1",
+  "builtAt": "2026-10-23",
+  "schemaVersion": 1,
+  "note": "Bundled threat/rule database. Refreshes only through app updates (local-only app, no network).",
+  "files": [
+    { "name": "signatures.json", "kind": "signatures", "version": "2026.10.1", "seed": true },
+    { "name": "trackers.json", "kind": "trackers", "version": "2026.10.1", "seed": false },
+    { "name": "scam_rules.json", "kind": "scam_rules", "version": "2026.10.1", "seed": false },
+    { "name": "brands_in.json", "kind": "brands", "version": "2026.10.1", "seed": false },
+    { "name": "stalkerware.json", "kind": "stalkerware", "version": "2026.10.1", "seed": true },
+    { "name": "smishing_lexicon.json", "kind": "lexicon", "version": "2026.10.1", "seed": false },
+    { "name": "url_heuristics.json", "kind": "url_heuristics", "version": "2026.10.1", "seed": false },
+    { "name": "permission_explanations.json", "kind": "permission_explanations", "version": "2026.10.1", "seed": false }
+  ]
+}
