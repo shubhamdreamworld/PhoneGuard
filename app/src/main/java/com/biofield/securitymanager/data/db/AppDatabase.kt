@@ -18,7 +18,9 @@ import androidx.room.RoomDatabase
     //    stealth detection. The inventory is a rebuildable cache, so the
     //    destructive migration in AppModule is acceptable — the first scan
     //    after upgrade simply re-establishes the baseline.
-    version = 2,
+    // 3: adds AppEntity.certSha1 so the bundled stalkerware list (SHA-1 certificate fingerprints) can be matched.
+    //    Same reasoning: destructive migration of a rebuildable cache.
+    version = 3,
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {

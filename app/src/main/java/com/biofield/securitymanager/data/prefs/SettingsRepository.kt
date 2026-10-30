@@ -34,6 +34,9 @@ data class Settings(
     val lastScanAt: Long = 0,
     val lastSnapshotAt: Long = 0,
     val lastDbVersionSeen: String = "",
+    /** Roadmap R1: one calm weekly summary of new findings and permission changes. On by default. */
+    val weeklyDigestEnabled: Boolean = true,
+    val lastDigestAt: Long = 0,
 )
 
 @Singleton
@@ -52,6 +55,8 @@ class SettingsRepository @Inject constructor(@ApplicationContext private val con
         val lastScanAt = longPreferencesKey("last_scan_at")
         val lastSnapshotAt = longPreferencesKey("last_snapshot_at")
         val lastDbVersionSeen = stringPreferencesKey("last_db_version_seen")
+        val weeklyDigestEnabled = booleanPreferencesKey("weekly_digest_enabled")
+        val lastDigestAt = longPreferencesKey("last_digest_at")
     }
 
     val settings: Flow<Settings> = context.dataStore.data.map { p ->
@@ -68,6 +73,8 @@ class SettingsRepository @Inject constructor(@ApplicationContext private val con
             lastScanAt = p[Keys.lastScanAt] ?: 0,
             lastSnapshotAt = p[Keys.lastSnapshotAt] ?: 0,
             lastDbVersionSeen = p[Keys.lastDbVersionSeen] ?: "",
+            weeklyDigestEnabled = p[Keys.weeklyDigestEnabled] ?: true,
+            lastDigestAt = p[Keys.lastDigestAt] ?: 0,
         )
     }
 
@@ -85,5 +92,7 @@ class SettingsRepository @Inject constructor(@ApplicationContext private val con
     suspend fun setLastScanAt(v: Long) = context.dataStore.edit { it[Keys.lastScanAt] = v }
     suspend fun setLastSnapshotAt(v: Long) = context.dataStore.edit { it[Keys.lastSnapshotAt] = v }
     suspend fun setLastDbVersionSeen(v: String) = context.dataStore.edit { it[Keys.lastDbVersionSeen] = v }
+    suspend fun setWeeklyDigestEnabled(v: Boolean) = context.dataStore.edit { it[Keys.weeklyDigestEnabled] = v }
+    suspend fun setLastDigestAt(v: Long) = context.dataStore.edit { it[Keys.lastDigestAt] = v }
     suspend fun clearAll() = context.dataStore.edit { it.clear() }
 }

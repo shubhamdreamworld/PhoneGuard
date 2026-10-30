@@ -9,8 +9,10 @@ import androidx.work.ForegroundInfo
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import com.biofield.securitymanager.data.db.ChangeEventDao
 import com.biofield.securitymanager.data.prefs.SettingsRepository
 import com.biofield.securitymanager.data.repo.AppInventoryRepository
+import com.biofield.securitymanager.engine.digest.DigestComposer
 import com.biofield.securitymanager.data.repo.ScanRepository
 import com.biofield.securitymanager.data.repo.ScanTrigger
 import com.biofield.securitymanager.notify.Notifications
@@ -89,10 +91,9 @@ class PackageChangeWorker @AssistedInject constructor(
     private val notifications: Notifications,
 ) : CoroutineWorker(ctx, params) {
     /**
-     * Required for expedited work on API < 31, where WorkManager runs it inside its own foreground service and
-     * calls this first; the default implementation throws and the work fails. The notification is silent, on the
-     * low-importance status channel, and removed when the worker finishes. No type is passed: WorkManager's service
-     * declares none, and API 31+ runs expedited work as a JobScheduler job without a foreground service.
+     * Kept as a safety net: since 1.2.0 the receiver only marks the request expedited on API 31+, where expedited
+     * work is a JobScheduler job and this method is never called. Should WorkManager ever take the foreground-service
+     * path (API < 31), the default implementation would throw; this returns a silent status-channel notification.
      */
     override suspend fun getForegroundInfo(): ForegroundInfo =
         ForegroundInfo(Notifications.ID_PACKAGE_CHANGE, notifications.packageChangeNotification())
@@ -122,6 +123,39 @@ class PackageChangeWorker @AssistedInject constructor(
     }
 }
 
+/**
+ * Roadmap R1: one calm weekly notification summarising new findings, permission grants, installs and icon hiding
+ * since the previous digest. Nothing to say → no notification. Runs when charging and the battery is not low.
+ */
+@HiltWorker
+class DigestWorker @AssistedInject constructor(
+    @Assisted ctx: Context,
+    @Assisted params: WorkerParameters,
+    private val changeEventDao: ChangeEventDao,
+    private val settings: SettingsRepository,
+    private val notifications: Notifications,
+) : CoroutineWorker(ctx, params) {
+    override suspend fun doWork(): Result = try {
+        val s = settings.current()
+        if (s.weeklyDigestEnabled && s.notificationsEnabled) {
+            val now = System.currentTimeMillis()
+            val since = if (s.lastDigestAt > 0) s.lastDigestAt else now - WINDOW_MS
+            val summary = DigestComposer.compose(changeEventDao.since(since), since)
+            if (!summary.isEmpty) notifications.notifyDigest(summary)
+            settings.setLastDigestAt(now)
+        }
+        Result.success()
+    } catch (e: CancellationException) {
+        throw e
+    } catch (_: Exception) {
+        if (runAttemptCount < 2) Result.retry() else Result.failure()
+    }
+
+    companion object {
+        const val WINDOW_MS = 7L * 24 * 60 * 60 * 1000
+    }
+}
+
 @Singleton
 class WorkScheduler @Inject constructor(
     @ApplicationContext private val context: Context,
@@ -138,7 +172,25 @@ class WorkScheduler @Inject constructor(
             val s = settings.settings.first()
             scheduleSnapshot()
             if (s.scheduledScanEnabled) scheduleScan(s.scheduledScanHour, ExistingPeriodicWorkPolicy.KEEP) else workManager.cancelUniqueWork(SCAN_WORK)
+            if (s.weeklyDigestEnabled) scheduleDigest(ExistingPeriodicWorkPolicy.KEEP) else workManager.cancelUniqueWork(DIGEST_WORK)
         }
+    }
+
+    /** Called when the user toggles the weekly digest. */
+    fun rescheduleDigest(enabled: Boolean) {
+        if (!enabled) { workManager.cancelUniqueWork(DIGEST_WORK); return }
+        scheduleDigest(ExistingPeriodicWorkPolicy.UPDATE)
+    }
+
+    private fun scheduleDigest(policy: ExistingPeriodicWorkPolicy) {
+        // Charging + battery not low approximates the roadmap's "idle and charging" opportune moment without the
+        // OEM-dependent device-idle constraint, which can starve a 7-day periodic job entirely.
+        val constraints = Constraints.Builder().setRequiresCharging(true).setRequiresBatteryNotLow(true).build()
+        val req = PeriodicWorkRequestBuilder<DigestWorker>(7, TimeUnit.DAYS, 1, TimeUnit.DAYS)
+            .setConstraints(constraints)
+            .setInitialDelay(Duration.ofDays(7))
+            .build()
+        workManager.enqueueUniquePeriodicWork(DIGEST_WORK, policy, req)
     }
 
     /** Called when the user changes the toggle or time; replaces the existing schedule. */
@@ -167,6 +219,7 @@ class WorkScheduler @Inject constructor(
     companion object {
         const val SCAN_WORK = "scheduled-scan"
         const val SNAPSHOT_WORK = "permission-snapshot"
+        const val DIGEST_WORK = "weekly-digest"
 
         fun delayUntil(hour: Int, now: LocalDateTime = LocalDateTime.now()): Duration {
             var target = now.toLocalDate().atTime(LocalTime.of(hour.coerceIn(0, 23), 0))

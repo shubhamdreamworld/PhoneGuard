@@ -83,6 +83,7 @@ fun PhoneGuardApp(onboardingDone: Boolean, startDestination: String?, sharedText
             when (startDestination) {
                 "smishing" -> navController.navigate(SmishingRoute(sharedText))
                 "scan" -> navController.navigate(ScanResultsRoute)
+                "history" -> navController.navigate(HistoryRoute) { launchSingleTop = true; popUpTo(HomeRoute) { saveState = true }; restoreState = true }
                 else -> {}
             }
             consumeStartDestination()

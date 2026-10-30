@@ -5,12 +5,12 @@ security settings and installed apps for the patterns used by scam and spyware a
 English or Hindi, and never sends anything anywhere. Every piece of state lives in the app's own Room database and
 DataStore on the device.
 
-- Package: `com.biofield.securitymanager` · minSdk 26 · targetSdk/compileSdk 36 · v1.0.1 (versionCode 2)
+- Package: `com.biofield.securitymanager` · minSdk 26 · targetSdk/compileSdk 36 · v1.2.0 (versionCode 4)
 - Stack: Kotlin 2.3, Jetpack Compose (Material 3, dynamic colour, light/dark, edge-to-edge), Hilt, Room, DataStore,
   WorkManager, kotlinx.serialization. Single `:app` module. No network library, no analytics, no crash SDK.
-- Release APK: `release/PhoneGuard-v1.0.1.apk` (+ `.sha256`; v1.0.0 kept alongside), signed with the `SecurityManager` key.
+- Release APK: `release/PhoneGuard-v1.2.0.apk` (+ `.sha256`; earlier versions kept alongside), signed with the `SecurityManager` key.
 
-## Features (v1.0)
+## Features (v1.2)
 
 | Area | What it does |
 |---|---|
@@ -20,14 +20,15 @@ DataStore on the device.
 | **Apps** | Inventory cached in Room and diffed: icon, label, version, install source (`InstallSourceInfo` on API 30+), sideloaded flag, install/update dates, targetSdk, debuggable, signer SHA-256, declared special-access components. Search, filters (flagged, sideloaded, special access, sensitive permissions, installed this week), sort (name, date, risk), system-app toggle. |
 | **Sideload triage** | Explainable rule engine over `scam_rules.json` behind a `TriageModel` interface (LiteRT slot documented for a future release): sideloaded + SMS, + notification listener, + accessibility, + overlay, + device admin; Indian bank/government/courier/KYC/e-challan look-alike label while not from a store; generic lure words; targetSdk < 26; debuggable; recently sideloaded with any other hit. Verdicts: Likely harmful / Suspicious / Review / No red flags, with EN+HI explanations per rule. |
 | **Tracker SDKs** | Streams every `classes*.dex` entry of the APK in 256 KB chunks (never loads the APK) and matches class-name prefixes from a 48-entry Exodus-sourced list. Re-scans only after an app update. |
-| **Stalkerware heuristic** | Transparent weighted score (hidden icon, device admin, accessibility, notification access, location/SMS/call-log/microphone, not from a store) with a dedicated safety text. The known-package list is an empty, documented seed (no entry without a citable source). |
+| **Stalkerware** | Known-list match first: 613 package names and 472 signing-certificate SHA-1 fingerprints across 149 stalkerware families from the Echap indicator list (CC-BY 4.0, see below); a match is CRITICAL with an Uninstall action. Then the transparent weighted heuristic (hidden icon, device admin, accessibility, notification access, location/SMS/call-log/microphone, not from a store) with a dedicated safety text. System apps are never matched or scored. |
 | **Permission audit** | Per group (Camera, Microphone, Location, Contacts, SMS, Phone, Files, Nearby, Calendar, Body sensors): plain-language scope sentence (EN/HI), apps granted, "Not used in 30 days" badge when Usage access is granted, one tap to the app's system settings. |
 | **Permission history** | Daily `PermissionSnapshotWorker` plus runtime `PackageChangeReceiver` → expedited worker; diffs into `permission_events` and a `change_events` timeline (installs, removals, updates, grants, revokes, new/resolved findings, DB version). |
 | **Message / link check** | `ACTION_SEND` share target and paste box. Extracts URLs; heuristics: IP-literal host, punycode, brand look-alike (Levenshtein ≤ 2 on the registrable label), brand keyword in a non-official host, shorteners, suspicious TLDs, `.apk` links, `@` in URL, odd ports; lexicon in English, Hinglish and Devanagari (KYC, block, OTP, lottery, reward points, e-challan, digital arrest…); "do not share" wording lowers the score. Verdict: Likely scam / Suspicious / No red flags with reasons, plus a 1930 / Chakshu / cybercrime.gov.in info card. Only a hash and a 120-character preview are stored. |
 | **Optional notification listener** | Off by default. A disclosure screen explains exactly what it does before the user is sent to the system toggle. Runs the same checker on SMS/chat-app notifications and posts an advisory. |
 | **Full scan** | `ScanService` (`dataSync` foreground service, real progress notification with Cancel, `onTimeout` handled) or the daily `ScheduledScanWorker`. Results persisted as `scan_runs` + `findings`; a notification is posted only when a new attention/critical finding appears (critical on a high-importance channel, everything else silent). |
-| **History** | Tabs: Scans (with DB version used), Changes timeline, Message checks. Export everything as JSON via `ACTION_CREATE_DOCUMENT`. Retention configurable (default 180 days). |
-| **Settings** | Scheduled scan toggle + hour, notifications, theme, dynamic colour, language (System / English / हिन्दी via per-app locales), database info, privacy statement, "verify no internet permission" (opens system app-info), delete all local data, licences, 1930 shortcut. |
+| **History** | Tabs: Scans (with DB version used), Changes timeline, Message checks. Export everything as JSON via `ACTION_CREATE_DOCUMENT`, encrypted with a passphrase by default once you type one (AES-256-GCM, PBKDF2-HMAC-SHA256 with 310,000 iterations, random salt and IV, versioned `PGENC` header) or as plain JSON. Import restores scan runs, the change timeline, permission events and message checks from either form after a preview; existing rows are skipped. Retention configurable (default 180 days). |
+| **Weekly digest** | Roadmap R1: one silent notification a week (while charging, battery not low) summarising new findings, permission grants, installs and icon hiding since the last digest, with up to three apps "worth a look". Nothing happened → no notification. On by default, toggle in Settings. |
+| **Settings** | Scheduled scan toggle + hour, notifications, weekly digest, theme, dynamic colour, language (System / English / हिन्दी via per-app locales), database info with indicator provenance, privacy statement, "verify no internet permission" (opens system app-info), delete all local data, licences, 1930 shortcut. |
 
 ## Permissions and why
 
@@ -76,18 +77,20 @@ If the notification listener is kept in the Play build, it needs the prominent-d
 
 | File | Content | Status |
 |---|---|---|
-| `manifest.json` | version `2026.10.1`, build date, file list | — |
-| `signatures.json` | APK hash / package+cert signatures | **Empty seed.** Schema documented; every future entry must carry a public `source`. |
+| `manifest.json` | version `2026.10.2`, built 2026-10-30, file list | — |
+| `signatures.json` | APK SHA-256 / package+cert-SHA-256 signatures | **Empty seed.** No public list publishes these in a form the matcher uses; every future entry must carry a public `source`. |
 | `trackers.json` | 48 tracker SDK class-prefix signatures | Each with an Exodus Privacy source URL |
 | `scam_rules.json` | 10 explainable triage rules, EN+HI | — |
 | `brands_in.json` | 42 Indian bank/UPI/government/courier/telecom brands: keywords, official packages, domains | — |
-| `stalkerware.json` | Known-package list + heuristic weights | **Empty seed** list; heuristic active |
+| `stalkerware.json` | 613 package names + 472 signing-certificate SHA-1 fingerprints (149 families, `type` stalkerware), provenance block, heuristic weights | Converted from [AssoEchap/stalkerware-indicators](https://github.com/AssoEchap/stalkerware-indicators) `ioc.yaml` (retrieved 2026-10-30), licence **CC-BY 4.0**; attribution shown in Settings → Database and Licences. Website/C2 indicators deliberately omitted (no network use). The upstream README warns the list is incomplete. |
 | `smishing_lexicon.json` | ~130 lure terms (en, hi-Latn, hi) with weights and categories, safe hints | — |
 | `url_heuristics.json` | weights, thresholds, 24 shorteners, 40 suspicious TLDs, multi-part TLDs | — |
 | `permission_explanations.json` | 10 permission groups + 6 special-access types, EN+HI | — |
 
-The UI labels the signature and stalkerware lists as "seed database" and shows the database version and age on Home,
-in Settings and in every scan run. Freshness depends on app updates by design.
+The UI labels the signature list as "seed database" and shows the database version and age on Home, in Settings and
+in every scan run. Freshness depends on app updates by design. To refresh the stalkerware list for a release: download
+`ioc.yaml` from the Echap repository once, run the converter (a 60-line Python script that keeps only `name`, `type`,
+`packages` and `certificates`; see `CHANGELOG.md` 1.2.0), update `sources.echap.retrievedAt` and the manifest version.
 
 ## Build
 
@@ -104,23 +107,47 @@ Release signing reads `keystore.properties` (git-ignored) → `keystore/release.
 Verify the shipped APK:
 
 ```bash
-E:/Android/Sdk/build-tools/36.0.0/apksigner.bat verify --print-certs release/PhoneGuard-v1.0.1.apk
-sha256sum -c release/PhoneGuard-v1.0.1.apk.sha256
+E:/Android/Sdk/build-tools/36.0.0/apksigner.bat verify --print-certs release/PhoneGuard-v1.2.0.apk
+sha256sum -c release/PhoneGuard-v1.2.0.apk.sha256
 ```
 
-Unit tests (JUnit 4, `app/src/test`) cover the rule engine (every rule fires / does not fire), URL heuristics and
+Unit tests (85, JUnit 4, `app/src/test`) cover the rule engine (every rule fires / does not fire), URL heuristics and
 look-alike matching, lexicon scoring, snapshot diffing, security-patch age, status aggregation, the streaming dex
-scanner (including chunk boundaries), install-source mapping and asset integrity.
+scanner (including chunk boundaries), install-source mapping, asset integrity, the stalkerware list (parses, > 100
+entries, Cerberus/TheTruthSpy/mSpy package ids and certificate fingerprints match, system apps never match), the
+encrypted export container (round trip, wrong passphrase, tampered body/tag/header, truncation, unknown version),
+the export parser and the weekly-digest composer.
 
 ## Known limitations
 
-- No device or emulator was available during development; verification is by compilation, 55 unit tests, lint and
+- No device or emulator was available during development; verification is by compilation, 85 unit tests, lint and
   code review. OEM quirks (e.g. AppOps readability for other packages, Play Protect setting keys) fall back to
   `unavailable` rather than crashing, but have not been exercised on hardware.
-- The signature and stalkerware lists ship empty (seed). Detection in v1.0 comes from the rule engine, device checks
-  and tracker list; there is no machine-learning model.
-- Rule evidence lines are rendered in the language active at scan time; explanations are re-resolved live.
+- The APK-hash signature list ships empty (seed). Detection comes from the rule engine, device checks, tracker list
+  and the Echap stalkerware list; there is no machine-learning model. The stalkerware list is incomplete by its
+  maintainers' own warning: no match never means no stalkerware, which is why the heuristic stays on.
+- Rule evidence lines are rendered in the language chosen in Settings at scan time (falling back to the system
+  locale); explanations are re-resolved live.
+- Import restores history tables only; the app inventory and current findings describe the phone as it is now and are
+  rebuilt by the next scan. A forgotten export passphrase cannot be recovered (no key escrow, by design).
 - The scheduled (background) scan gives the tracker phase a 6-minute budget so the run always finishes inside
   WorkManager's 10-minute limit; apps not yet scanned for trackers are picked up by the next scan (incremental cache).
 - Deep links use documented `Settings.ACTION_*` intents with fallbacks; Play Protect has no public intent, so the
   Google Play services settings action is tried first and the security settings screen second.
+
+## Still needs a phone (v1.2.0)
+
+Resolved by code in this release: review items 3 (expedited work is now only requested on API 31+, so the API 26–30
+foreground-service path is never taken) and 7 (scan-time language follows the in-app choice, not `Locale.getDefault()`).
+What remains can only be observed on hardware:
+
+1. AppOps readability for other packages on OEM builds (`UnknownSourcesCheck`, `OverlayAppsCheck`) — expected to show `unavailable`, not crash.
+2. Play Protect hidden settings keys on current GMS builds — expected `unavailable` and the Security settings fallback.
+3. `onTimeout` handlers of the `dataSync` foreground service on API 34/35 (needs a 6-hour run).
+4. Notification-listener rebind after an app update on MIUI-class OEMs.
+5. Scheduled-worker timing with 400+ apps on a slow phone (6-minute tracker budget assumes the earlier phases finish in ~4 min).
+6. Real `split_config.*.apk` layouts and APKs > 1 GB for the streaming tracker scan.
+7. Status-bar icon contrast when Dark theme is forced over a Light system (cosmetic).
+8. New in 1.2.0: the weekly digest firing under WorkManager's charging + battery constraints after seven days; the SAF
+   export/import round trip with a real document provider; a known stalkerware sample (or a test APK renamed to a
+   listed package id, e.g. `com.lsdroid.cerberus`) producing the CRITICAL finding with the Echap source line.

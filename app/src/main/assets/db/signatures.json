@@ -1,11 +1,34 @@
 {
   "schemaVersion": 1,
   "seed": true,
-  "note": "SEED DATABASE. Every entry must name a public, verifiable source in `source`. No entry may be added without one. The engine matches (a) SHA-256 of the installed APK file against `hashes[].sha256`, (b) packageName + signing-certificate SHA-256 against `packageCertPairs`. `patterns` (byte patterns inside classes.dex) are reserved for a future release and are ignored by v1.0.",
+  "note": "SEED DATABASE. Every entry must name a public, verifiable source in `source`. No entry may be added without one. The engine matches (a) SHA-256 of the installed APK file against `hashes[].sha256`, (b) packageName + signing-certificate SHA-256 against `packageCertPairs`. `patterns` (byte patterns inside classes.dex) are reserved for a future release and are ignored. Known stalkerware package names and signing-certificate SHA-1 fingerprints live in stalkerware.json (Echap list, CC-BY 4.0); this file remains for APK-hash and SHA-256 cert pairs from a source that publishes them.",
   "schema": {
-    "hashes": [{ "sha256": "hex, lowercase", "family": "string", "severity": "CRITICAL|HIGH", "source": "public URL" }],
-    "packageCertPairs": [{ "packageName": "string", "certSha256": "hex, lowercase, no colons", "family": "string", "severity": "CRITICAL|HIGH", "source": "public URL" }],
-    "patterns": [{ "id": "string", "hex": "string", "family": "string", "severity": "CRITICAL|HIGH", "source": "public URL" }]
+    "hashes": [
+      {
+        "sha256": "hex, lowercase",
+        "family": "string",
+        "severity": "CRITICAL|HIGH",
+        "source": "public URL"
+      }
+    ],
+    "packageCertPairs": [
+      {
+        "packageName": "string",
+        "certSha256": "hex, lowercase, no colons",
+        "family": "string",
+        "severity": "CRITICAL|HIGH",
+        "source": "public URL"
+      }
+    ],
+    "patterns": [
+      {
+        "id": "string",
+        "hex": "string",
+        "family": "string",
+        "severity": "CRITICAL|HIGH",
+        "source": "public URL"
+      }
+    ]
   },
   "hashes": [],
   "packageCertPairs": [],

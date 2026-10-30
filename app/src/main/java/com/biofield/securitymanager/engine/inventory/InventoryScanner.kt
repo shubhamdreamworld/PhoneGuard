@@ -118,6 +118,7 @@ class InventoryScanner @Inject constructor(@ApplicationContext private val conte
             targetSdk = ai.targetSdkVersion,
             debuggable = (ai.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0,
             certSha256 = CertificateExtractor.sha256List(info).joinToString(","),
+            certSha1 = CertificateExtractor.sha1List(info).joinToString(","),
             isSystem = isSystem,
             hasLauncherIcon = packageName in launcherPkgs,
             sourceDir = ai.sourceDir ?: "",

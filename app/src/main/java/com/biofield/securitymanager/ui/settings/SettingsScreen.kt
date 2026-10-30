@@ -79,6 +79,7 @@ class SettingsViewModel @Inject constructor(
     fun setScheduled(enabled: Boolean) = viewModelScope.launch { repo.setScheduledScanEnabled(enabled); scheduler.rescheduleScan(enabled, repo.current().scheduledScanHour) }
     fun setScanHour(h: Int) = viewModelScope.launch { repo.setScheduledScanHour(h); if (repo.current().scheduledScanEnabled) scheduler.rescheduleScan(true, h) }
     fun setNotifications(v: Boolean) = viewModelScope.launch { repo.setNotificationsEnabled(v) }
+    fun setWeeklyDigest(v: Boolean) = viewModelScope.launch { repo.setWeeklyDigestEnabled(v); scheduler.rescheduleDigest(v) }
     fun setDynamic(v: Boolean) = viewModelScope.launch { repo.setDynamicColor(v) }
     fun setTheme(m: ThemeMode) = viewModelScope.launch { repo.setThemeMode(m) }
     fun setListenerOptIn(v: Boolean) = viewModelScope.launch { repo.setListenerOptIn(v) }
@@ -106,6 +107,7 @@ fun SettingsScreen(onPrivacy: () -> Unit, onDatabase: () -> Unit, onLicences: ()
                 Slider(value = s.scheduledScanHour.toFloat(), onValueChange = { vm.setScanHour(it.toInt()) }, valueRange = 0f..23f, steps = 22, modifier = Modifier.fillMaxWidth())
             }
             SwitchRow(stringResource(R.string.settings_notifications), stringResource(R.string.settings_notifications_body), s.notificationsEnabled) { vm.setNotifications(it) }
+            SwitchRow(stringResource(R.string.settings_weekly_digest), stringResource(R.string.settings_weekly_digest_body), s.weeklyDigestEnabled) { vm.setWeeklyDigest(it) }
             NavRow(stringResource(R.string.settings_system_notifications), null) { SettingsDeepLinks.openAppNotificationSettings(context) }
 
             SectionHeader(stringResource(R.string.settings_protection))

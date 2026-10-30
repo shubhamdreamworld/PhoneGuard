@@ -64,7 +64,15 @@ class ScanRepository @Inject constructor(
 ) {
     private val scanMutex = Mutex()
 
-    private fun lang(): String = Locale.getDefault().language
+    /**
+     * Language for rule evidence rendered at scan time. The explicit in-app choice wins: on API < 33 the AppCompat
+     * per-app locale is applied when an Activity is created, so `Locale.getDefault()` inside a WorkManager process
+     * may still be the system locale (review item 7).
+     */
+    private suspend fun lang(): String {
+        val chosen = settings.current().language
+        return if (chosen == "system") Locale.getDefault().language else chosen
+    }
 
     /**
      * @param trackerBudgetMillis optional wall-clock budget, measured from scan start, after which the tracker phase
@@ -196,15 +204,17 @@ class ScanRepository @Inject constructor(
             )
         }
 
-        // Stalkerware heuristic
+        // Stalkerware: known package / signing certificate (Echap indicator list) plus the transparent heuristic
         val sa = sd.assess(facts)
         if (sa.flagged) out += CheckResult(
-            checkId = CheckIds.APP_STALKERWARE, status = CheckStatus.ATTENTION, severity = Severity.HIGH, harm = HarmCategory.PRIVACY,
-            evidence = (sa.knownFamily?.let { listOf(Evidence("known_family", it, sa.knownSource ?: "")) } ?: emptyList()) +
+            checkId = CheckIds.APP_STALKERWARE, status = CheckStatus.ATTENTION,
+            severity = if (sa.knownFamily != null) Severity.CRITICAL else Severity.HIGH, harm = HarmCategory.PRIVACY,
+            evidence = (sa.knownFamily?.let { listOf(Evidence("known_family", "$it (${sa.knownType ?: "stalkerware"}, ${sa.knownMatchKind} match)", sa.knownSource ?: "")) } ?: emptyList()) +
                 sa.matchedSignals.map { Evidence(it, "yes", "PackageManager") } + Evidence("score", "${sa.score} / ${sa.minScore}"),
-            confidence = if (sa.knownFamily != null) 0.95f else 0.5f,
-            fixAction = FixAction.OpenAppInfo(app.packageName), packageName = app.packageName, subject = app.label,
-            detail = sa.matchedSignals.joinToString(","),
+            confidence = when { sa.knownMatchKind == "package" -> 0.95f; sa.knownMatchKind == "certificate" -> 0.9f; else -> 0.5f },
+            fixAction = if (sa.knownFamily != null) FixAction.Uninstall(app.packageName) else FixAction.OpenAppInfo(app.packageName),
+            packageName = app.packageName, subject = app.label,
+            detail = (sa.knownFamily?.let { listOf("known:$it") } ?: emptyList()).plus(sa.matchedSignals).joinToString(","),
         )
         return out
     }

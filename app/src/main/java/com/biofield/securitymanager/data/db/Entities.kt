@@ -60,10 +60,13 @@ data class AppEntity(
     val iconHiddenAfterInstall: Boolean = false,
     /** Epoch millis when the icon was observed to disappear, 0 if never. */
     val iconHiddenAt: Long = 0,
+    /** Comma-joined lowercase hex SHA-1 of signing certificates (public stalkerware indicator lists publish SHA-1). */
+    val certSha1: String = "",
     val lastSeenAt: Long,
 ) {
     val requestedSet: Set<String> get() = requestedPermissions.split(',').filter { it.isNotBlank() }.toSet()
     val grantedSet: Set<String> get() = grantedPermissions.split(',').filter { it.isNotBlank() }.toSet()
+    val certSha1Set: Set<String> get() = certSha1.split(',').filter { it.isNotBlank() }.toSet()
 }
 
 @Entity(tableName = "app_trackers", primaryKeys = ["packageName", "trackerId"])

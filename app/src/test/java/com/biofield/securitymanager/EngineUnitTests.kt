@@ -263,7 +263,7 @@ class MiscEngineTest {
         assertTrue(spy.flagged)
         assertTrue(spy.matchedSignals.contains("hiddenLauncherIcon"))
         assertFalse(det.assess(facts(true, true, true, setOf("android.permission.READ_SMS"), store = false, system = true)).flagged)
-        assertTrue(det.isSeed)
+        assertFalse(det.isSeed) // populated from the Echap list since 1.2.0
     }
 
     @Test fun `work scheduler delay until hour`() {

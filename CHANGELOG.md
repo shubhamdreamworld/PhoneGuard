@@ -1,5 +1,52 @@
 # Changelog
 
+## 1.2.0 — 2026-10-30
+
+Feature release (versionCode 4): the stalkerware list is real, history export can be encrypted and restored, and the
+weekly digest from roadmap R1 ships. No new permissions, no network code, no library bumps.
+
+### Added
+- **Stalkerware indicator list.** `assets/db/stalkerware.json` now carries 613 package names and 472 signing-certificate
+  SHA-1 fingerprints from 149 families, converted from the Echap *Stalkerware Indicators of Compromise* list
+  (`ioc.yaml`, github.com/AssoEchap/stalkerware-indicators, retrieved 2026-10-30, licence CC-BY 4.0). Only `name`,
+  `type`, `packages` and `certificates` were taken; website, C2 and distribution indicators were dropped because the
+  app never resolves a host. Provenance lives in the file's `sources` block and is shown in Settings → Database and
+  in Licences. A known match is a CRITICAL finding (confidence 0.95 for a package id, 0.90 for a certificate) with an
+  Uninstall action; the behavioural heuristic is unchanged and still runs for everything else.
+- `AppEntity.certSha1` (Room schema v3, destructive migration of the rebuildable cache) and `AppFacts.certSha1`, so
+  renamed builds of a family are caught by their signing certificate.
+- **Encrypted export and import.** History → Share opens a dialog: type a passphrase (≥ 8 characters) and the export is
+  written as a `.pgenc` container — AES-256-GCM with a 128-bit tag, key from PBKDF2-HMAC-SHA256 (310,000 iterations,
+  16-byte random salt), 12-byte random IV, versioned `PGENC` header used as additional authenticated data. Leave the
+  passphrase empty for the old plain `.json`. History → Import reads either form, asks for the passphrase when needed,
+  shows what the file contains and merges scan runs, change events, permission events and message checks, skipping
+  rows that already exist. Apps and current findings are not restored (the next scan rebuilds them).
+- **Weekly digest** (`DigestWorker`, 7-day periodic, charging + battery not low): one silent notification on a new
+  `digest` channel with counts of new findings, permission grants, installs and icon hiding since the previous digest,
+  plus up to three apps worth a look (icon hiders first, then most grants, then findings). Nothing to say → nothing
+  posted. Setting "Weekly digest", on by default. Tapping opens History.
+- Threat database `2026.10.2` (built 2026-10-30).
+
+### Fixed
+- On-install triage on Android 8–11 no longer takes WorkManager's foreground-service path: `setExpedited` is only
+  requested on API 31+, where expedited work is a JobScheduler job. Below that it runs as ordinary work — same
+  result within seconds, no service, no notification (review item 3).
+- Rule evidence recorded at scan time now follows the language chosen in Settings; on API < 33 `Locale.getDefault()`
+  inside a WorkManager process could still be the system locale (review item 7).
+
+### Tests
+- 85 unit tests (was 69): stalkerware list parses with > 100 packages and > 100 certificates, every entry resolves
+  to a public source URL, Cerberus/TheTruthSpy/mSpy ids match, certificate match is case- and colon-insensitive,
+  system apps never match, manifest version; crypto round trip, wrong passphrase, tampered body/tag/salt, truncated
+  file, unknown version, plain file, empty passphrase and weak iteration count rejected, random salt/IV; export
+  parser (history tables, rows with missing fields skipped, foreign/invalid JSON rejected); digest composer (window,
+  kinds, review order, cap, empty week).
+
+### Database refresh recipe
+`curl` the `ioc.yaml` once; the converter keeps `name`/`type`/`packages`/`certificates`, validates package ids
+against `^[A-Za-z_][\w]*(\.[A-Za-z_][\w]*)+$` and certificates against `^[0-9a-f]{40}$`, de-duplicates, and writes
+`packages`, `certs` and `sources.echap.retrievedAt`. Then bump `manifest.json` `version`/`builtAt`.
+
 ## 1.1.0 — 2026-10-27
 
 Detection and reliability release (versionCode 3). Adds post-install stealth detection grounded in 2025 academic work, and stops the app reporting itself. No new permissions, no network code, no library bumps.

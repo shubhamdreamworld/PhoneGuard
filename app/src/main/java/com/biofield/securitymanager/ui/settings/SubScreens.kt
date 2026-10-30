@@ -94,7 +94,10 @@ fun DatabaseInfoScreen(onBack: () -> Unit, vm: DatabaseInfoViewModel = hiltViewM
         KeyValueRow(stringResource(R.string.db_trackers), stringResource(R.string.db_entries, d.trackers.trackers.size))
         KeyValueRow(stringResource(R.string.db_scam_rules), stringResource(R.string.db_entries, d.scamRules.rules.size))
         KeyValueRow(stringResource(R.string.db_brands), stringResource(R.string.db_entries, d.brands.brands.size))
-        KeyValueRow(stringResource(R.string.db_stalkerware), stringResource(R.string.db_entries_seed, d.stalkerware.entryCount))
+        KeyValueRow(
+            stringResource(R.string.db_stalkerware),
+            if (d.stalkerware.seed) stringResource(R.string.db_entries_seed, d.stalkerware.entryCount) else stringResource(R.string.db_entries_certs, d.stalkerware.entryCount, d.stalkerware.certCount),
+        )
         KeyValueRow(stringResource(R.string.db_lexicon), stringResource(R.string.db_entries, d.lexicon.terms.size))
         KeyValueRow(stringResource(R.string.db_url_rules), stringResource(R.string.db_entries, d.urlHeuristics.shorteners.size + d.urlHeuristics.suspiciousTlds.size))
         KeyValueRow(stringResource(R.string.db_permission_texts), stringResource(R.string.db_entries, d.permissionExplanations.groups.size))
@@ -103,6 +106,11 @@ fun DatabaseInfoScreen(onBack: () -> Unit, vm: DatabaseInfoViewModel = hiltViewM
         Spacer(Modifier.height(12.dp))
         Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
             Text(stringResource(R.string.db_seed_explainer), style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(12.dp))
+        }
+        d.stalkerware.sources.values.firstOrNull()?.let { src ->
+            Spacer(Modifier.height(12.dp))
+            SectionHeader(stringResource(R.string.db_stalkerware_source))
+            Text(stringResource(R.string.db_stalkerware_source_body, src.familyCount, src.retrievedAt), style = MaterialTheme.typography.bodySmall)
         }
         Spacer(Modifier.height(12.dp))
         val context = LocalContext.current
@@ -122,6 +130,7 @@ fun LicencesScreen(onBack: () -> Unit) {
             "Dagger / Hilt" to "Apache License 2.0 — Copyright Google LLC",
             "Material Design Icons" to "Apache License 2.0 — Copyright Google LLC",
             "Tracker signatures (names and class prefixes)" to "Derived from the public Exodus Privacy tracker list (reports.exodus-privacy.eu.org), CC BY-SA 4.0 attribution",
+            "Stalkerware package names and certificate fingerprints" to "Stalkerware Indicators of Compromise by Echap (github.com/AssoEchap/stalkerware-indicators), CC BY 4.0 — network indicators omitted",
         )
         items.forEach { (name, lic) ->
             Text(name, style = MaterialTheme.typography.titleSmall)

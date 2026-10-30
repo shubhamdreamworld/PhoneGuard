@@ -20,6 +20,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AddCircle
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.FileDownload
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.LockOpen
@@ -29,11 +30,14 @@ import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material.icons.filled.Update
 import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -46,6 +50,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -53,6 +58,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
@@ -65,6 +73,7 @@ import com.biofield.securitymanager.data.db.ScanRunEntity
 import com.biofield.securitymanager.data.db.SmishingCheckEntity
 import com.biofield.securitymanager.data.repo.ChangeKinds
 import com.biofield.securitymanager.data.repo.ExportRepository
+import com.biofield.securitymanager.data.repo.ImportPreview
 import com.biofield.securitymanager.data.repo.FindingsRepository
 import com.biofield.securitymanager.data.repo.SmishingRepository
 import com.biofield.securitymanager.ui.components.EmptyState
@@ -88,7 +97,16 @@ data class HistoryUiState(
     val checks: List<SmishingCheckEntity> = emptyList(),
     val exportMessage: String? = null,
     val loaded: Boolean = false,
+    /** Pending import, if a file has been picked: null means nothing pending; the UI shows the matching dialog. */
+    val importStep: ImportStep? = null,
 )
+
+sealed interface ImportStep {
+    data class Passphrase(val uri: Uri, val wrong: Boolean) : ImportStep
+    data class Preview(val preview: ImportPreview.Ready) : ImportStep
+    data object Invalid : ImportStep
+    data object Empty : ImportStep
+}
 
 @HiltViewModel
 class HistoryViewModel @Inject constructor(
@@ -98,14 +116,36 @@ class HistoryViewModel @Inject constructor(
     private val export: ExportRepository,
 ) : ViewModel() {
     private val exportMessage = MutableStateFlow<String?>(null)
-    val state: StateFlow<HistoryUiState> = combine(findings.observeRuns(), changeEventDao.observeRecent(500), smishing.observeRecent(100), exportMessage) { r, c, s, m ->
-        HistoryUiState(r, c, s, m, loaded = true)
+    private val importStep = MutableStateFlow<ImportStep?>(null)
+    val state: StateFlow<HistoryUiState> = combine(findings.observeRuns(), changeEventDao.observeRecent(500), smishing.observeRecent(100), exportMessage, importStep) { r, c, s, m, i ->
+        HistoryUiState(r, c, s, m, loaded = true, importStep = i)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HistoryUiState())
 
-    fun exportTo(uri: Uri) = viewModelScope.launch { exportMessage.value = if (export.writeTo(uri).isSuccess) "ok" else "error" }
+    /** Encrypted when [passphrase] is non-blank (the default once the user types one), plain JSON otherwise. */
+    fun exportTo(uri: Uri, passphrase: String?) = viewModelScope.launch {
+        val encrypted = !passphrase.isNullOrBlank()
+        val ok = export.writeTo(uri, passphrase?.takeIf { encrypted }?.toCharArray()).isSuccess
+        exportMessage.value = if (!ok) "error" else if (encrypted) "ok_encrypted" else "ok"
+    }
     fun consumeMessage() { exportMessage.value = null }
 
-    fun suggestedFileName(): String = "phoneguard-history-" + SimpleDateFormat("yyyyMMdd-HHmm", Locale.US).format(Date()) + ".json"
+    fun startImport(uri: Uri, passphrase: String? = null) = viewModelScope.launch {
+        importStep.value = when (val p = export.preview(uri, passphrase?.toCharArray())) {
+            is ImportPreview.NeedsPassphrase -> ImportStep.Passphrase(uri, p.wrongPassphrase)
+            is ImportPreview.Invalid -> ImportStep.Invalid
+            is ImportPreview.Ready -> if (p.parsed.isEmpty) ImportStep.Empty else ImportStep.Preview(p)
+        }
+    }
+    fun confirmImport() = viewModelScope.launch {
+        val step = importStep.value as? ImportStep.Preview ?: return@launch
+        importStep.value = null
+        val result = runCatching { export.import(step.preview.parsed) }.getOrNull()
+        exportMessage.value = if (result != null) "imported:" + result.total else "error"
+    }
+    fun cancelImport() { importStep.value = null }
+
+    fun suggestedFileName(encrypted: Boolean): String =
+        "phoneguard-history-" + SimpleDateFormat("yyyyMMdd-HHmm", Locale.US).format(Date()) + if (encrypted) ".pgenc" else ".json"
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -114,18 +154,46 @@ fun HistoryScreen(onApp: (String) -> Unit, vm: HistoryViewModel = hiltViewModel(
     val s by vm.state.collectAsStateWithLifecycle()
     var tab by rememberSaveable { mutableIntStateOf(0) }
     val snackbar = remember { SnackbarHostState() }
-    val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri -> if (uri != null) vm.exportTo(uri) }
-    val okMsg = stringResource(R.string.export_ok)
-    val errMsg = stringResource(R.string.export_error)
-    LaunchedEffect(s.exportMessage) {
-        when (s.exportMessage) { "ok" -> snackbar.showSnackbar(okMsg); "error" -> snackbar.showSnackbar(errMsg) }
-        if (s.exportMessage != null) vm.consumeMessage()
+    var showExportDialog by rememberSaveable { mutableStateOf(false) }
+    var exportPassphrase by rememberSaveable { mutableStateOf("") }
+    val plainLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri -> if (uri != null) vm.exportTo(uri, null) }
+    val encryptedLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
+        if (uri != null) vm.exportTo(uri, exportPassphrase)
+        exportPassphrase = ""
     }
+    val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) vm.startImport(uri) }
+    val okMsg = stringResource(R.string.export_ok)
+    val okEncMsg = stringResource(R.string.export_ok_encrypted)
+    val errMsg = stringResource(R.string.export_error)
+    val importedFmt = stringResource(R.string.import_done)
+    LaunchedEffect(s.exportMessage) {
+        val m = s.exportMessage
+        when {
+            m == "ok" -> snackbar.showSnackbar(okMsg)
+            m == "ok_encrypted" -> snackbar.showSnackbar(okEncMsg)
+            m == "error" -> snackbar.showSnackbar(errMsg)
+            m != null && m.startsWith("imported:") -> snackbar.showSnackbar(importedFmt.format(m.substringAfter(":").toIntOrNull() ?: 0))
+        }
+        if (m != null) vm.consumeMessage()
+    }
+    if (showExportDialog) {
+        ExportDialog(
+            passphrase = exportPassphrase,
+            onPassphrase = { exportPassphrase = it },
+            onDismiss = { showExportDialog = false },
+            onEncrypted = { showExportDialog = false; encryptedLauncher.launch(vm.suggestedFileName(encrypted = true)) },
+            onPlain = { showExportDialog = false; exportPassphrase = ""; plainLauncher.launch(vm.suggestedFileName(encrypted = false)) },
+        )
+    }
+    s.importStep?.let { step -> ImportDialogs(step, vm) }
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
                 title = { Text(stringResource(R.string.nav_history)) },
-                actions = { IconButton(onClick = { exportLauncher.launch(vm.suggestedFileName()) }, modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)) { Icon(Icons.Filled.Share, contentDescription = stringResource(R.string.action_export)) } },
+                actions = {
+                    IconButton(onClick = { importLauncher.launch(arrayOf("application/json", "application/octet-stream", "*/*")) }, modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)) { Icon(Icons.Filled.FileDownload, contentDescription = stringResource(R.string.action_import)) }
+                    IconButton(onClick = { showExportDialog = true }, modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)) { Icon(Icons.Filled.Share, contentDescription = stringResource(R.string.action_export)) }
+                },
             )
         },
         snackbarHost = { SnackbarHost(snackbar) },
@@ -233,5 +301,80 @@ private fun SmishingCheckRow(c: SmishingCheckEntity) {
             Text(label + " · " + formatDateTime(c.at), style = MaterialTheme.typography.titleSmall)
             Text(c.preview, style = MaterialTheme.typography.bodySmall, maxLines = 3)
         }
+    }
+}
+
+@Composable
+private fun ExportDialog(passphrase: String, onPassphrase: (String) -> Unit, onDismiss: () -> Unit, onEncrypted: () -> Unit, onPlain: () -> Unit) {
+    val strong = passphrase.length >= 8
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.export_dialog_title)) },
+        text = {
+            Column {
+                Text(stringResource(R.string.export_dialog_body), style = MaterialTheme.typography.bodyMedium)
+                OutlinedTextField(
+                    value = passphrase,
+                    onValueChange = onPassphrase,
+                    label = { Text(stringResource(R.string.export_passphrase)) },
+                    supportingText = { Text(stringResource(R.string.export_passphrase_hint)) },
+                    singleLine = true,
+                    visualTransformation = PasswordVisualTransformation(),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                    isError = passphrase.isNotEmpty() && !strong,
+                    modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+                )
+            }
+        },
+        // Encrypted is the default action as soon as a passphrase is typed; plain JSON stays one tap away.
+        confirmButton = { TextButton(onClick = onEncrypted, enabled = strong) { Text(stringResource(R.string.export_encrypted)) } },
+        dismissButton = {
+            Row {
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+                TextButton(onClick = onPlain) { Text(stringResource(R.string.export_plain)) }
+            }
+        },
+    )
+}
+
+@Composable
+private fun ImportDialogs(step: ImportStep, vm: HistoryViewModel) {
+    when (step) {
+        is ImportStep.Passphrase -> {
+            var pass by rememberSaveable { mutableStateOf("") }
+            AlertDialog(
+                onDismissRequest = { vm.cancelImport() },
+                title = { Text(stringResource(R.string.import_dialog_title)) },
+                text = {
+                    Column {
+                        Text(stringResource(R.string.import_passphrase_body), style = MaterialTheme.typography.bodyMedium)
+                        OutlinedTextField(
+                            value = pass, onValueChange = { pass = it }, label = { Text(stringResource(R.string.import_passphrase)) }, singleLine = true,
+                            visualTransformation = PasswordVisualTransformation(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                            isError = step.wrong, supportingText = if (step.wrong) ({ Text(stringResource(R.string.import_wrong_passphrase)) }) else null,
+                            modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+                        )
+                    }
+                },
+                confirmButton = { TextButton(onClick = { vm.startImport(step.uri, pass) }, enabled = pass.isNotEmpty()) { Text(stringResource(R.string.action_unlock)) } },
+                dismissButton = { TextButton(onClick = { vm.cancelImport() }) { Text(stringResource(R.string.action_cancel)) } },
+            )
+        }
+        is ImportStep.Preview -> {
+            val p = step.preview.parsed
+            AlertDialog(
+                onDismissRequest = { vm.cancelImport() },
+                title = { Text(stringResource(R.string.import_dialog_title)) },
+                text = { Text(stringResource(R.string.import_preview_body, p.appVersion, formatDateTime(p.exportedAt), p.scanRuns.size, p.changeEvents.size, p.permissionEvents.size, p.smishingChecks.size)) },
+                confirmButton = { TextButton(onClick = { vm.confirmImport() }) { Text(stringResource(R.string.action_import_confirm)) } },
+                dismissButton = { TextButton(onClick = { vm.cancelImport() }) { Text(stringResource(R.string.action_cancel)) } },
+            )
+        }
+        ImportStep.Invalid, ImportStep.Empty -> AlertDialog(
+            onDismissRequest = { vm.cancelImport() },
+            title = { Text(stringResource(R.string.import_dialog_title)) },
+            text = { Text(stringResource(if (step is ImportStep.Invalid) R.string.import_invalid else R.string.import_preview_empty)) },
+            confirmButton = { TextButton(onClick = { vm.cancelImport() }) { Text(stringResource(R.string.action_ok)) } },
+        )
     }
 }

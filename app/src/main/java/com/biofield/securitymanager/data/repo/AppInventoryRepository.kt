@@ -195,6 +195,7 @@ class AppInventoryRepository @Inject constructor(
             iconHiddenAfterInstall = app.iconHiddenAfterInstall,
             brandMatch = brands.matchLabel(app.label, app.packageName),
             genericLureLabel = brands.isGenericLure(app.label),
+            certSha1 = app.certSha1Set,
         )
     }
 

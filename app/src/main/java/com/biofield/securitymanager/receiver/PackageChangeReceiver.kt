@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.os.Build
 import androidx.core.content.ContextCompat
 import androidx.work.Data
 import androidx.work.ExistingWorkPolicy
@@ -28,10 +29,13 @@ class PackageChangeReceiver : BroadcastReceiver() {
             Intent.ACTION_PACKAGE_FULLY_REMOVED -> PackageChangeWorker.ACTION_REMOVED
             else -> return
         }
-        val req = OneTimeWorkRequestBuilder<PackageChangeWorker>()
+        val builder = OneTimeWorkRequestBuilder<PackageChangeWorker>()
             .setInputData(Data.Builder().putString(PackageChangeWorker.KEY_PACKAGE, pkg).putString(PackageChangeWorker.KEY_ACTION, action).build())
-            .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
-            .build()
+        // On API 31+ expedited work is a JobScheduler job with its own quota; below that WorkManager would have to
+        // start a foreground service (and show a notification) for every install. On-install triage takes a few
+        // seconds, so on Android 8–11 it runs as ordinary work instead: same result, no service, no notification.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) builder.setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
+        val req = builder.build()
         WorkManager.getInstance(context).enqueueUniqueWork("pkg-change-$pkg", ExistingWorkPolicy.REPLACE, req)
     }
 

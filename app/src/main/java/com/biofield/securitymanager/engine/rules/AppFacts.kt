@@ -32,6 +32,8 @@ data class AppFacts(
     /** Set by BrandLookalikeDetector. */
     val brandMatch: BrandMatch? = null,
     val genericLureLabel: Boolean = false,
+    /** Lowercase hex SHA-1 fingerprints of the signing certificates; matched against the stalkerware list. */
+    val certSha1: Set<String> = emptySet(),
 ) {
     val fromStore: Boolean get() = installSource == "PLAY" || installSource == "OEM_STORE" || installSource == "SYSTEM" || isSystem
 }

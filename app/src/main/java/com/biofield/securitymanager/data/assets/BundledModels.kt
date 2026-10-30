@@ -90,14 +90,36 @@ data class Brand(
 data class StalkerwareDb(
     val schemaVersion: Int = 1,
     val seed: Boolean = true,
+    /** Provenance of the indicators, keyed by the short id used in each entry's `source`. */
+    val sources: Map<String, IndicatorSource> = emptyMap(),
     val packages: List<StalkerwarePackage> = emptyList(),
+    val certs: List<StalkerwareCert> = emptyList(),
     val heuristic: StalkerwareHeuristic = StalkerwareHeuristic(),
 ) {
     val entryCount: Int get() = packages.size
+    val certCount: Int get() = certs.size
+
+    /** Resolves an entry's `source` key to a citable URL (falls back to the key itself for legacy entries). */
+    fun sourceUrl(key: String): String = sources[key]?.url ?: key
 }
 
 @Serializable
-data class StalkerwarePackage(val packageName: String, val family: String, val source: String)
+data class IndicatorSource(
+    val name: String,
+    val url: String,
+    val file: String = "",
+    val license: String = "",
+    val attribution: String = "",
+    val retrievedAt: String = "",
+    val familyCount: Int = 0,
+)
+
+@Serializable
+data class StalkerwarePackage(val packageName: String, val family: String, val source: String, val type: String = "stalkerware")
+
+/** SHA-1 fingerprint of a signing certificate, as published by the indicator source (lowercase hex, no colons). */
+@Serializable
+data class StalkerwareCert(val certSha1: String, val family: String, val source: String, val type: String = "stalkerware")
 
 @Serializable
 data class StalkerwareHeuristic(val minScore: Int = 4, val weights: Map<String, Int> = emptyMap(), val description: String = "")

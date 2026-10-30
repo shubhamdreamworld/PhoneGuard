@@ -13,6 +13,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.biofield.securitymanager.MainActivity
 import com.biofield.securitymanager.R
+import com.biofield.securitymanager.engine.digest.DigestSummary
 import com.biofield.securitymanager.model.CheckResult
 import com.biofield.securitymanager.model.Severity
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -52,6 +53,32 @@ class Notifications @Inject constructor(@ApplicationContext private val context:
             .setCategory(if (critical) NotificationCompat.CATEGORY_ALARM else NotificationCompat.CATEGORY_STATUS)
         if (!critical) builder.setSilent(true)
         post(ID_FINDINGS, builder.build())
+    }
+
+    /** Weekly digest (roadmap R1): one silent notification on its own channel, summarising the week, never a verdict. */
+    fun notifyDigest(d: DigestSummary) {
+        if (!canPost() || d.isEmpty) return
+        val r = context.resources
+        val parts = buildList {
+            if (d.newFindings > 0) add(r.getQuantityString(R.plurals.digest_findings, d.newFindings, d.newFindings))
+            if (d.permissionGrants > 0) add(r.getQuantityString(R.plurals.digest_grants, d.permissionGrants, d.permissionGrants))
+            if (d.appsInstalled > 0) add(r.getQuantityString(R.plurals.digest_installs, d.appsInstalled, d.appsInstalled))
+            if (d.iconsHidden > 0) add(r.getQuantityString(R.plurals.digest_hidden, d.iconsHidden, d.iconsHidden))
+        }
+        val body = parts.joinToString(" · ")
+        val review = if (d.reviewApps.isNotEmpty()) context.getString(R.string.digest_review, d.reviewApps.joinToString(", ")) else null
+        val n = NotificationCompat.Builder(context, CHANNEL_DIGEST)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(context.getString(R.string.digest_title))
+            .setContentText(body)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(listOfNotNull(body, review).joinToString("\n")))
+            .setContentIntent(mainIntent("history"))
+            .setAutoCancel(true)
+            .setSilent(true)
+            .setPriority(NotificationCompat.PRIORITY_LOW)
+            .setCategory(NotificationCompat.CATEGORY_STATUS)
+            .build()
+        post(ID_DIGEST, n)
     }
 
     fun notifySmishingAdvisory(verdictText: String, preview: String) {
@@ -115,10 +142,12 @@ class Notifications @Inject constructor(@ApplicationContext private val context:
         const val CHANNEL_CRITICAL = "critical"
         const val CHANNEL_STATUS = "status"
         const val CHANNEL_ADVISORY = "advisory"
+        const val CHANNEL_DIGEST = "digest"
         const val ID_FINDINGS = 1001
         const val ID_SMISHING = 1002
         const val ID_SCAN_PROGRESS = 1003
         const val ID_PACKAGE_CHANGE = 1004
+        const val ID_DIGEST = 1005
         private val VARIANT_COLORS = intArrayOf(0xFFB3261E.toInt(), 0xFF8C1D18.toInt(), 0xFFD84315.toInt(), 0xFF6D1B7B.toInt())
 
         fun createChannels(context: Context) {
@@ -136,6 +165,11 @@ class Notifications @Inject constructor(@ApplicationContext private val context:
             nm.createNotificationChannel(
                 NotificationChannel(CHANNEL_ADVISORY, context.getString(R.string.channel_advisory), NotificationManager.IMPORTANCE_DEFAULT).apply {
                     description = context.getString(R.string.channel_advisory_desc)
+                },
+            )
+            nm.createNotificationChannel(
+                NotificationChannel(CHANNEL_DIGEST, context.getString(R.string.channel_digest), NotificationManager.IMPORTANCE_LOW).apply {
+                    description = context.getString(R.string.channel_digest_desc)
                 },
             )
         }

@@ -1,26 +1,6563 @@
 {
-  "schemaVersion": 1,
-  "seed": true,
-  "note": "SEED DATABASE. Known stalkerware package names may only be added with a citable public source (e.g. the Coalition Against Stalkerware or a published IOC list) in `source`. v1.0 ships no package entries and relies on the behavioural heuristic below, which is explained to the user as a possibility, never a verdict.",
-  "schema": {
-    "packages": [{ "packageName": "string", "family": "string", "source": "public URL" }],
-    "certs": [{ "certSha256": "hex", "family": "string", "source": "public URL" }]
-  },
-  "packages": [],
-  "certs": [],
-  "heuristic": {
-    "minScore": 4,
-    "weights": {
-      "hiddenLauncherIcon": 2,
-      "deviceAdmin": 1,
-      "accessibilityService": 2,
-      "notificationListener": 1,
-      "locationPermission": 1,
-      "smsPermission": 1,
-      "callLogPermission": 1,
-      "recordAudioPermission": 1,
-      "notFromStore": 1
-    },
-    "description": "Score = sum of weights of matching facts. A score >= minScore yields an ATTENTION finding with HIGH severity and the stalkerware safety guidance. System apps are never scored."
+ "schemaVersion": 2,
+ "seed": false,
+ "note": "Known stalkerware / watchware package names and signing-certificate fingerprints. Every entry carries a `source` key that resolves through `sources`. Package-name matches are a strong signal; certificate matches (SHA-1 of the signing certificate, as published by the source) identify rebranded builds of the same family. Marketing and website indicators from the upstream list are deliberately NOT included: PhoneGuard has no network access and never resolves hosts.",
+ "sources": {
+  "echap": {
+   "name": "Stalkerware Indicators of Compromise (Echap)",
+   "url": "https://github.com/AssoEchap/stalkerware-indicators",
+   "file": "ioc.yaml",
+   "license": "CC-BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+   "attribution": "Indicators by Echap (Julien Voisin, Tek) and contributors; AssoEchap/stalkerware-indicators, licensed CC-BY 4.0. The upstream README warns the list is incomplete; absence of a match never means absence of stalkerware.",
+   "retrievedAt": "2026-10-30",
+   "familyCount": 149
   }
+ },
+ "schema": {
+  "packages": [
+   {
+    "packageName": "string",
+    "family": "string",
+    "type": "stalkerware|watchware",
+    "source": "key into sources"
+   }
+  ],
+  "certs": [
+   {
+    "certSha1": "40 lowercase hex",
+    "family": "string",
+    "type": "stalkerware|watchware",
+    "source": "key into sources"
+   }
+  ]
+ },
+ "packages": [
+  {
+   "packageName": "Aktualizacja.apps",
+   "family": "Spyone",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "YWZiZDFjZTg2NTZlOGI4NDkyYWJjZDJjZDE5ZTM0Mjk.MzkwMmNhZGFiZGZhMjMyZjQzNTJkYmQ1ODg1ZjI1NzA",
+   "family": "Observer",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "a.tck.lvmchi",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "afs.hbmoczc",
+   "family": "AndroidPolice",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "ahmyth.mine.king.ahmyth",
+   "family": "Ahmyth",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "and.GuardTrial",
+   "family": "MobiStealth",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "and.LocatorTrial",
+   "family": "MobiStealth",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "android.helper.system",
+   "family": "mSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "android.sys.process",
+   "family": "mSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "apk.keylogger",
+   "family": "AndroidSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "apk.kgl",
+   "family": "AndroidSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "apk.kwoapsnde",
+   "family": "AndroidSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "apk.screenshotrecorder",
+   "family": "AndroidSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "app.EasyLogger",
+   "family": "EasyLogger",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "app.Easylogger",
+   "family": "EasyLogger",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "app.Elogger",
+   "family": "EasyLogger",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "app.childsafetytracker",
+   "family": "EasyLogger",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "app.cybrook.trackvieo",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "app.cybrook.trackviep",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "app.cybrook.trackvieq",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "app.cybrook.trackvier",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "app.cybrook.trackvies",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "app.cybrook.trackviet",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "app.cybrook.trackvieu",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "app.cybrook.trackviev",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "app.cybrook.trackview",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "app.cybrook.trackviex",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "app.cybrook.trackviey",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "app.cybrook.trackviez",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "app.cybrook.trustserv",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "app.lifecircle",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "app.seniorsafety",
+   "family": "EasyLogger",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "app.spy24.spy24installer",
+   "family": "Spy24",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "app.spy24.systemwifi",
+   "family": "Spy24",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "app.trackview",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "app.trackview.pro",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "br.com.appfornecedor.legal",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "br.com.cloud.aplicativo",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "br.com.cloud.backup",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "br.com.daggers.gameap",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "br.com.daggers.toshtec",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "br.com.eaglespy",
+   "family": "eagleSPY",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "br.com.galaxys.gameap",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "br.com.gamelevel.cloudv3",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "br.com.gamelevel.playstart",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "br.com.maceda.android.antifurtow",
+   "family": "AntiFurtoDroid",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "br.com.monsthers.gameap",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "br.com.phonecell.cloud1",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "br.com.phonecell.go5ge",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "br.com.phonecell.maps",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "br.com.phonecell.radio",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "br.com.phonecell.services",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "br.com.rastreadordenamorado",
+   "family": "RastreadorDeNamorado",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "br.com.sistema.aplicativo",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "bv.vemzye",
+   "family": "AndroidPolice",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "city.russ.alltrackercorp",
+   "family": "AllTracker",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "city.russ.alltrackerfamily",
+   "family": "AllTracker",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "city.russ.alltrackerinstaller",
+   "family": "AllTracker",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "cmf0.c3b5bm90zq.patch",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "cn.trackview.shentan",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.AwamiSolution.smartkeylogger",
+   "family": "SmartKeylogger",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.afreesmstracker.app",
+   "family": "AppSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.agpstracker.app",
+   "family": "AppSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.aif.tracksp",
+   "family": "AiSpyer",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.aisistem.instalao",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.aixlunro.uqfhkagb",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.aiyi.admin",
+   "family": "Cocospy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.ajygpxjy.bnthtjou",
+   "family": "SpyKontrol",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.aleghe.hatra",
+   "family": "EasyPhoneTrack",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.alienmanfc6.wheresmyandroid",
+   "family": "WheresMyDroid",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.amon",
+   "family": "AndroidPolice",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.androdid.inteernet.aa21111227",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mngi",
+   "family": "Snoopza",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mngj",
+   "family": "Snoopza",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mngk",
+   "family": "Snoopza",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mngl",
+   "family": "Snoopza",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mngn",
+   "family": "Snoopza",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mngo",
+   "family": "Snoopza",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mngp",
+   "family": "Snoopza",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mngq",
+   "family": "Snoopza",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mngr",
+   "family": "Snoopza",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mngs",
+   "family": "Snoopza",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mngt",
+   "family": "Snoopza",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mngu",
+   "family": "Snoopza",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mngv",
+   "family": "Snoopza",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mngw",
+   "family": "Snoopza",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mngx",
+   "family": "Snoopza",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mngy",
+   "family": "Snoopza",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mngz",
+   "family": "Snoopza",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mnt",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mnta",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mntah",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mntb",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mntd",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mnte",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mntf",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mntg",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mnth",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mnti",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mntj",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mntk",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mntl",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mntm",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mntn",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mnto",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mntp",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mntq",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mntr",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mnts",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mntt",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mntu",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mntv",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mntw",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mntx",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mnty",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.mntz",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.monitor",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.monitor.debug",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.monitor.null",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.core.monitornull",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.fystem.maps",
+   "family": "Tracku",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.innovaspy",
+   "family": "HelloSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.inputmethod.latinmy",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.internet.a20200817",
+   "family": "iKeyMonitor",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.internet.a20210916",
+   "family": "iKeyMonitor",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.internet.a20220729",
+   "family": "iKeyMonitor",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.internet.a20220829",
+   "family": "iKeyMonitor",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.internet.a20220914",
+   "family": "iKeyMonitor",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.keyboardhelper",
+   "family": "mSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.omg",
+   "family": "TheOneSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.phone.dialer",
+   "family": "FlexiSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.preference.help.mole",
+   "family": "BosSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.services",
+   "family": "TheOneSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.settings.app",
+   "family": "OneSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.system.app",
+   "family": "OneSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.system.devicelogs",
+   "family": "AppMia",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.system.maps",
+   "family": "Tracku",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.android.wifi.tracker",
+   "family": "Trackji",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.androidlost",
+   "family": "AndroidLost",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.androidlost.smshandler",
+   "family": "AndroidLost",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.ant.spymie.keylogger",
+   "family": "Spymie",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.aphonetracker.app",
+   "family": "AppSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.app.audiorec",
+   "family": "TrackMyPhones",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.app.call_rec_hidden",
+   "family": "TrackMyPhones",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.app.com.app.com.app.aplintal",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.app.insapp2",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.app.keylogger",
+   "family": "TrackMyPhones",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.app.recorder",
+   "family": "TrackMyPhones",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.app.remote_control",
+   "family": "TrackingSmartphone",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.app.spy_call_recorder",
+   "family": "TrackMyPhones",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.app.videorec",
+   "family": "TrackMyPhones",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.apps.anti_theft",
+   "family": "TrackMyPhones",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.apps.rct.CellTrackerActivity",
+   "family": "TrackMyPhones",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.apspy.app",
+   "family": "TheTruthSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.as.clipboardmanager",
+   "family": "AndroidSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.as.facecapture",
+   "family": "AndroidSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.as.gpstracker",
+   "family": "AndroidSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.as.keylogger",
+   "family": "AndroidSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.as.keylogger2",
+   "family": "AndroidSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.as.klogger",
+   "family": "AndroidSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.as.screenrecorder",
+   "family": "AndroidSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.as.urllogger",
+   "family": "AndroidSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.ass.antitheft",
+   "family": "AbsoluTrack",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.ass.ladieschildprotection",
+   "family": "AbsoluTrack",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.ass.remotesecurity",
+   "family": "AbsoluTrack",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.at.wwka",
+   "family": "WebWatcher",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.ati.client",
+   "family": "WebWatcher",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.ati.monitor",
+   "family": "WebWatcher",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.ati.webwatcherconsole",
+   "family": "WebWatcher",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.atinc.slcompanion",
+   "family": "WebWatcher",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.atiw.wc",
+   "family": "WebWatcher",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.atracker.app",
+   "family": "AppSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.autoforward.monitor",
+   "family": "HighsterMobile",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.avi.scbase",
+   "family": "pcTattletale",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.awarenesstech.monitor",
+   "family": "WebWatcher",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.awarenesstech.wwpapp",
+   "family": "WebWatcher",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.awarenesstechnologies.sideloadedws",
+   "family": "WebWatcher",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.awti.slc",
+   "family": "WebWatcher",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.backup.tt",
+   "family": "jjspy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.bettertomorrowapps.spyyourlovefree",
+   "family": "CouplerTracker",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.bnahrrbc.kwexsnhl",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.brot.storage.work",
+   "family": "Reptilicus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.bul.b",
+   "family": "Bulgok",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.bulgakov.bug",
+   "family": "Bulgok",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.bulgakov.controlphone",
+   "family": "Bulgok",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.bytepioneers.coupletracker",
+   "family": "CouplerTracker",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.bzbqbkya.hgozttiu",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.callhist.calltr",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.catrsy.jaluc",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.cellph.montrb",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.chaoqi.spyapp",
+   "family": "Spylix",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.cldprotect",
+   "family": "SpyHuman",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.client.requestlogs",
+   "family": "ShadowSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.cocospy",
+   "family": "Cocospy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.connection.manager",
+   "family": "Mrecorder",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.cryzp.leplluln",
+   "family": "MyCellSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.cycle.start.mess",
+   "family": "Reptilicus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.dbzbpr.skt",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.ddiutilities.monitor",
+   "family": "HighsterMobile",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.dev4playapps.whatsdeleted",
+   "family": "TrackMyPhones",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.devspark.securityotp",
+   "family": "SpySMS",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.droidwatcher",
+   "family": "DroidWatcher",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.dromon",
+   "family": "AndroidPolice",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.duiyun.cocospy",
+   "family": "Cocospy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.duiyun.cocospy.v2",
+   "family": "Cocospy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.duiyun.fonemonitor",
+   "family": "Cocospy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.duiyun.spyic",
+   "family": "Cocospy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.duiyun.spyine",
+   "family": "Cocospy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.duiyun.spyzie",
+   "family": "Cocospy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.dy.spyzie.v4",
+   "family": "Cocospy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.elpatr.woac",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.epasufob.kybavfgt",
+   "family": "Spyone",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.epbzrqcg.syzzkuqx",
+   "family": "Spyone",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.ernell.thht",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.example.ghazi.sms",
+   "family": "SpyAppGhazi",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.example.hellospy",
+   "family": "HelloSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.example.lovespy.app",
+   "family": "LoveSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.example.openanotherapp",
+   "family": "Spy24",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.example.reverseshell2",
+   "family": "AndroRat",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.example.wosc.androidclient",
+   "family": "CatWatchful",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.eyezy.android",
+   "family": "mSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.eytewqrm.wvdkgmrl",
+   "family": "Spyone",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.fbhpdsej.gnuebduy",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.femimesusu.libapasopi",
+   "family": "SpyApp",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.fenced.ai",
+   "family": "Fenced",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.fhekpqbq.otlzonjx",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.fone",
+   "family": "TheTruthSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.fp.backup",
+   "family": "FlexiSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.fzvsdrtb.qamlhxri",
+   "family": "BrunoEspiao",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.gcm_call_sms_tracker",
+   "family": "TrackMyPhones",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.gcm_call_sms_tracker.updated",
+   "family": "TrackMyPhones",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.gcm_call_tracker",
+   "family": "TrackMyPhones",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.gcm_celltracker",
+   "family": "TrackMyPhones",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.get.mtf",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.gh.ob",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.github.muneebwanee.dash",
+   "family": "Dash",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.gizmoquip.smstracker",
+   "family": "CallSMSTracker",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.google.android.bacfup",
+   "family": "Tracku",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.google.android.network",
+   "family": "Buhsam",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.google.android.safe",
+   "family": "Tracku",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.googleplay.settings",
+   "family": "NetSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.googlesettings.setting",
+   "family": "HelloSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.greatdata",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.gss.whereismyphone",
+   "family": "AbsoluTrack",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.guest",
+   "family": "TheTruthSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.gzomoyig.qwgawtaz",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.hellospy",
+   "family": "HelloSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.hellospy.system",
+   "family": "HelloSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.hp.vc",
+   "family": "FreeAndroidSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.hp.vd",
+   "family": "FreeAndroidSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.hyadesinc.curiosus",
+   "family": "Curiosus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.ibm.fb",
+   "family": "AndroidMonitor",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.igyluazm.iytdhsky",
+   "family": "SpyKontrol",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.imonitor.ainfo",
+   "family": "iMonitorSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.ispyoo",
+   "family": "TheTruthSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.ispyoo.traceyou",
+   "family": "TheTruthSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.itqredn8dzrl",
+   "family": "SpyLive360",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.jgeuhcex.ejcxndak",
+   "family": "Spyone",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.juzyuwqt.thxxnjvf",
+   "family": "Spyone",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.jyotin.ct",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.kfhdha.fkjfgjdi",
+   "family": "EspiaoAndroid",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.kids.pro",
+   "family": "ClevGuard",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.kids.whatsapp",
+   "family": "ClevGuard",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.kidsmobmon",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.laucass.androsmscontrol",
+   "family": "Spyone",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.laucass.phonecontrolenabler",
+   "family": "Spyone",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.laucass.phonecontroltarget",
+   "family": "Spyone",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.local_cell_tracker",
+   "family": "TrackMyPhones",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.local_cell_tracker_updated",
+   "family": "TrackMyPhones",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.lrvciyti.unrxnfig",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.lsdroid.cerberus",
+   "family": "Cerberus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.lsdroid.cerberus.client",
+   "family": "Cerberus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.lsdroid.cerberus.enterprise",
+   "family": "Cerberus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.lsdroid.cerberus.kids",
+   "family": "Cerberus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.lsdroid.cerberus.persona",
+   "family": "Cerberus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.lsdroid.cerberus.persona2",
+   "family": "Cerberus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.lsdroid.cerberuss",
+   "family": "Cerberus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.lsdroid.lsp",
+   "family": "Cerberus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.m.service.control",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.mango.findmyphone",
+   "family": "FindMyPhone",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.mango.findmyphone2",
+   "family": "FindMyPhone",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.mango.findmyphone3",
+   "family": "FindMyPhone",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.map.system",
+   "family": "XNSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.maxxspy",
+   "family": "HelloSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.maxxspy.system",
+   "family": "HelloSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.metasploit.stage",
+   "family": "Metasploit",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.meuspy",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.minspy.v2",
+   "family": "Cocospy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.minspy.v3",
+   "family": "Cocospy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.mit.networkadapter",
+   "family": "VIPTrack",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.mit.viptrackpro",
+   "family": "VIPTrack",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.mnwkvijy.wzyxgrft",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.mob.service.control",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.mobiispy",
+   "family": "HelloSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.mobiispy.system",
+   "family": "HelloSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.mobile.asgard",
+   "family": "GPSTrackerLoki",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.mobile.gps",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.mobile.loc",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.mobile.loki",
+   "family": "GPSTrackerLoki",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.mobilefindfree",
+   "family": "AppSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.mobileservice.sync",
+   "family": "Mrecorder",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.mobileservices2.synchronization",
+   "family": "Mrecorder",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.mobilespy.io",
+   "family": "Fenced",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.mobiletracker",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.mobiletrackerfree.secondapp",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.mobiletrackerfree.www",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.mobitra.todv",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.mobphn.monit",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.mobtr.danbel",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.monitor.phone.s0ft.phonemonitor",
+   "family": "PhoneMonitor",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.monitorchecker",
+   "family": "AndroidPolice",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.monspap.alarm",
+   "family": "EasyPhoneTrack",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.mophtr.td",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.moxlndmp.uhzhgzjh",
+   "family": "BrunoEspiao",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.mrblue.setting",
+   "family": "HelloSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.mrbluetooth.setting",
+   "family": "HelloSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.mrecorder.callrecorder",
+   "family": "Mrecorder",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.mrtred.setred",
+   "family": "HelloSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.mspy.lite",
+   "family": "mSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.mtf.d",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.mtf.download",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.mxspy",
+   "family": "TheTruthSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.my.spy.app",
+   "family": "MySpyApps",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.myappspqwddeexo",
+   "family": "SpyHuman",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.netowrk.service",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.nhevvtmt.thinkquo",
+   "family": "BrunoEspiao",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.nsmon.guard",
+   "family": "NeoSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.ntckdlhc.oifhnjwp",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.ots.antitheft",
+   "family": "AbsoluTrack",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.ots.ladieschildprotection",
+   "family": "AbsoluTrack",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.ots.remotesecurity",
+   "family": "AbsoluTrack",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.ots.womenchildsafety",
+   "family": "AbsoluTrack",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.ownspy.android",
+   "family": "OwnSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.panspy.android",
+   "family": "PanSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.phone.tracker.smsb",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.phonespector.app",
+   "family": "HighsterMobile",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.phonetrackerofficial",
+   "family": "SpyphoneMobileTracker",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.phonetrackerofficial1",
+   "family": "SpyphoneMobileTracker",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.phtranlo.tifach",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.play.services",
+   "family": "uMobix",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.popo.analyse",
+   "family": "PhoneSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.prophoto.editor",
+   "family": "HelloSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.protect",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.protect.download",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.psac.a.processservice",
+   "family": "MobiSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.pser.sysutils",
+   "family": "MyCellSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.pt.bark",
+   "family": "bark",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.pvojpamt.tzzyqjyb",
+   "family": "PhoneMonitor",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.qwertyuiop.asdfghjkl",
+   "family": "OneSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.qzogle.android.jacfut",
+   "family": "Tracku",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.qzogle.xndroid.jacfup",
+   "family": "Tracku",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.qzogle.xndroid.jacfut",
+   "family": "Tracku",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.rana_aditya.child",
+   "family": "Spyzier",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.realtime.spyapp",
+   "family": "RealtimeSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.remote.app",
+   "family": "XploitSPY",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.rephko.stha",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.retina.phonesheriff",
+   "family": "PhoneSheriff",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.retina21.ms41",
+   "family": "PhoneSheriff",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.retina22.ms6",
+   "family": "PhoneSheriff",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.retinasoft.ephonetracker",
+   "family": "PhoneSheriff",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.rspl15.nanny.android",
+   "family": "PhoneSheriff",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.rspl16.nanny.android",
+   "family": "PhoneSheriff",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.rspl17.nanny.android",
+   "family": "PhoneSheriff",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.rspl18.nanny.android",
+   "family": "PhoneSheriff",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.rspl19.nanny.android",
+   "family": "PhoneSheriff",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.rspl20.nanny.android",
+   "family": "PhoneSheriff",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.rspl21.nanny.android",
+   "family": "PhoneSheriff",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.rspl22.retinaspy",
+   "family": "PhoneSheriff",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.runaki.synclogs",
+   "family": "ShadowSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.s2m",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.s2m.seas",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.sa.app",
+   "family": "SpyAdvice",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.safesecureservice",
+   "family": "SpyHuman",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.saloomughal.spyapp",
+   "family": "BlurSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.sap4mobile",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.saxfamqvxj",
+   "family": "SpyHuman",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.sc.cocospy.v2",
+   "family": "Cocospy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.sc.fonemonitor",
+   "family": "Cocospy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.sc.fonemonitor.v2",
+   "family": "Cocospy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.sc.minspy.v2",
+   "family": "Cocospy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.sc.neatspy.v2",
+   "family": "Cocospy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.sc.safespy.v2",
+   "family": "Cocospy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.sc.safespy.v3",
+   "family": "Cocospy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.sc.spyic.v2",
+   "family": "Cocospy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.sc.spyic.v3",
+   "family": "Cocospy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.sc.spyier.v2",
+   "family": "Cocospy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.sc.spyine.v2",
+   "family": "Cocospy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.sc.spyzie.v2",
+   "family": "Cocospy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.sc.teensafe.v2",
+   "family": "Cocospy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.screentime",
+   "family": "WebWatcher",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.sec.android.internet.im.service.im20190118",
+   "family": "iKeyMonitor",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.sec.android.internet.im.service.im20190419",
+   "family": "iKeyMonitor",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.sec.android.internet.im.service.im20210815",
+   "family": "iKeyMonitor",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.sec.provider.mobile.android",
+   "family": "MonitorUltra",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.selgdg.febgdsra",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.selgdg.mardsdaf",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.semantic.childcontrol",
+   "family": "SpyMasterPro",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.sepfsp.jasend",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.service.mug",
+   "family": "SpyMug",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.services.phone",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.sev.android.systemdev",
+   "family": "MyCellSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.shadow.client.android",
+   "family": "ShadowSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.shadyspy.monitor",
+   "family": "ShadySpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.simundkarten.g4.cc.starter",
+   "family": "Stalkerware",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.sl360",
+   "family": "SpyLive360",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.smart",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.smart.guardoffline",
+   "family": "AbsoluTrack",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.smartback",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.smstra.xanris",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.snapch.monabcab",
+   "family": "EasyPhoneTrack",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.snapchat.trmonap",
+   "family": "EasyPhoneTrack",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.softalogy.thiefguard",
+   "family": "AbsoluTrack",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.soh",
+   "family": "TrackMyPhones",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.spappm_mondow.alarm",
+   "family": "EasyPhoneTrack",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.spapptrakapp.alarm",
+   "family": "SpyPhoneApp",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.spatrakappp.alarm",
+   "family": "SpyPhoneApp",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.spy2mobile",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.spy2mobile.light",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.spyapp247.system",
+   "family": "SpyApp247",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.spyhumanrev",
+   "family": "SpyHuman",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.spyic",
+   "family": "Cocospy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.spynote.software.stubspynote",
+   "family": "SpyNote",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.spytoapp.system",
+   "family": "SpyToApp",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.spyzee",
+   "family": "TheTruthSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.ssurebrec",
+   "family": "Cerberus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.stmrsa.htxt",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.surebrec",
+   "family": "Cerberus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.system.settings",
+   "family": "Observer",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.system.task",
+   "family": "XNSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.system.user",
+   "family": "uMobix",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.systemservice",
+   "family": "TheTruthSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.tag.viptrack",
+   "family": "VIPTrack",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.tbntxear.vfmkjxme",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.tccplos.spth",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.telephony.android",
+   "family": "FlexiSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.tevi.walpi",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.thaxygpc.xjsjobpn",
+   "family": "BrunoEspiao",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.thecybernanny.andapp",
+   "family": "Reptilicus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.thetruth",
+   "family": "TheTruthSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.thewispy",
+   "family": "TheWiSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.tools.secretcamcorder",
+   "family": "SecretCamRecorder",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.topspy",
+   "family": "HelloSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.topspy.system",
+   "family": "HelloSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.tracker.sms.mobile",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.trackerapps.whatsaptracker",
+   "family": "TrackMyPhones",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.tracking_smartphone",
+   "family": "TrackingSmartphone",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.trackmyphone_pro",
+   "family": "TrackMyPhones",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.trackmyphones.livefamilytracker",
+   "family": "TrackMyPhones",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.trackmyphones.recoverphoneusingchatmessages",
+   "family": "TrackMyPhones",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.trackmyphones.tmpusingchatmessages",
+   "family": "TrackMyPhones",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.trackview",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.trackzone.kids",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.trandmon.tool",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.trphwhat.prob",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.ts_settings",
+   "family": "TrackingSmartphone",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.ttsapp.catchcheating",
+   "family": "TheTruthSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.tuner.funnelwebview",
+   "family": "uMobix",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.tutorial.instalao",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.udxlbuno.plwnnhop",
+   "family": "SpyKontrol",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.uxgbipup.pdtvcgzc",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.uzoifhzk.qmqnpwaf",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.viewcalls.rem",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.viewsms.remb",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.virsys.tracker",
+   "family": "HelloSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.vvt.android.syncmanager",
+   "family": "FlexiSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.w0f0",
+   "family": "SpyLive360",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.w1f1",
+   "family": "SpyLive360",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.wSpyEra",
+   "family": "SpyEra",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.wb.production",
+   "family": "Cocospy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.whtrack.monit",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.wifi0",
+   "family": "SpyLive360",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.wifiset.service",
+   "family": "HelloSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.wifisettings.service",
+   "family": "HelloSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.wisemo.host.v10",
+   "family": "WiseMo",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.wisemo.wsmguest.v18",
+   "family": "WiseMo",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.wlset.info",
+   "family": "PhoneSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.ws.sc",
+   "family": "Cocospy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.ws.scli",
+   "family": "Cocospy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.wtspy.apps",
+   "family": "WtSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.ww.companion",
+   "family": "WebWatcher",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.wwtspy",
+   "family": "WtSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.wzogle.zndroid.yacfup",
+   "family": "Tracku",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.xhunter.client",
+   "family": "xHunter",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.xno.systemservice",
+   "family": "Xnore",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.xnspy.dashboard",
+   "family": "XNSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.yurpdpvxnybmlgh",
+   "family": "SpyHuman",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "com.zkftwsel.fqnoquuv",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "core.framework",
+   "family": "mSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "core.update.framework",
+   "family": "mSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "cybrook.trackview",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "dell.scream.application",
+   "family": "SpyNote",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "edu.virginia.cs.cs4720.ispy",
+   "family": "ISpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "efexmsz.mzuooelftl",
+   "family": "AndroidPolice",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "fka.ugsonrqogw",
+   "family": "AndroidPolice",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "fod.loqpf",
+   "family": "AndroidPolice",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "g.google.llc",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "googlesettings.setting",
+   "family": "HelloSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "ifk.ghumlh",
+   "family": "AndroidPolice",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "iiw.orqjtwbkx",
+   "family": "AndroidPolice",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "in.servidor.service",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "in.spyapp.patanjali.android",
+   "family": "PatanSpyApp",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "inc.imonitor",
+   "family": "iMonitorSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "io.github.vvb2060.packageinstaller.test",
+   "family": "Msafely",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "iqual.calculadora.pro",
+   "family": "SpyMasterPro",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "ir.spy24.updater",
+   "family": "Spy24",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "ir.spy24.wifi",
+   "family": "Spy24",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "kenkbltcf.pwpwkvdwmjk",
+   "family": "AndroidPolice",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "lookOut.Secure",
+   "family": "MobiStealth",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "m.mob.control",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "m.mob.service2020",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "m.mobile.control",
+   "family": "SpyHuman",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "m.phone.control2020",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "m.protect.children",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "m.protect.parental",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "m.secu.children",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "m.security.parental",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "me.hawkshaw",
+   "family": "AndroidSpyApp",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "med.mspy.mspy",
+   "family": "mSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "mg.locations.track5",
+   "family": "OneLocator",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "mhu.bylbcwc",
+   "family": "AndroidPolice",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "mob.protect.children",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "mob.service.parental2020",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "mobile.controlparental2020",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "mobile.monitor.child2021",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "mobile.monitor.child2022",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "mobile.monitor.child2023",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "mobile.monitor.child2034",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "mobile.parental2021",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "mobile.protect.children",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "mobile.protect.children2020",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "net.androidcoreapp.androidbackup",
+   "family": "Reptilicus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "net.cybrook.trackvieo",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "net.cybrook.trackviep",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "net.cybrook.trackvieq",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "net.cybrook.trackvier",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "net.cybrook.trackvies",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "net.cybrook.trackviet",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "net.cybrook.trackvieu",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "net.cybrook.trackviev",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "net.cybrook.trackview",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "net.cybrook.trackviex",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "net.cybrook.trackviey",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "net.cybrook.trackviez",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "net.cybrook.trustserv",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "net.delphiboardlayer.androidcoreapp",
+   "family": "Reptilicus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "net.droid.talk218",
+   "family": "Ahmyth",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "net.homesafe",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "net.kidlogger.kidlogger",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "net.majorkernelpanic.spydroid",
+   "family": "SpyDroid",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "net.reptilicus.clientapp",
+   "family": "Reptilicus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "net.someapp1.somecorp2",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "net.spy24.wifi",
+   "family": "Spy24",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "net.system_updater_abs341",
+   "family": "Reptilicus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "net.teslineservice.kidl5",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "net.trackview",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "net.trackview.pro",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "net.vkurhandler",
+   "family": "Reptilicus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "ns.antapp.module",
+   "family": "NeoSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "one.enix.smsforward",
+   "family": "SMSForward",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "oo.ptkqyawh",
+   "family": "AndroidPolice",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "org.alltracker.security",
+   "family": "AllTracker",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "org.connecting.updived.hygeist.interplays",
+   "family": "MobileTool",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "org.findmykids.app",
+   "family": "FindMyKids",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "org.findmykids.child",
+   "family": "FindMyKids",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "org.poleward.burghs.hydrotherapy.homonymously",
+   "family": "MobileTool",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "org.secure.smsgps",
+   "family": "HighsterMobile",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "org.system.kernel",
+   "family": "OwnSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "org.traccar.client",
+   "family": "Traccar",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "org.traccar.client.hidden",
+   "family": "Traccar",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "org.urates.amirates.suffocate.chiliast",
+   "family": "MobileTool",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "phone.Secure",
+   "family": "MobiStealth",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "pl.lidwin.letmespy",
+   "family": "LetMeSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "pl.lidwin.letmespy2",
+   "family": "LetMeSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "pl.lidwin.letmespy3",
+   "family": "LetMeSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "pl.lidwin.letmespy4",
+   "family": "LetMeSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "pl.lidwin.letmespy5",
+   "family": "LetMeSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "pl.lidwin.lms",
+   "family": "LetMeSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "pl.lidwin.remote",
+   "family": "LetMeSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "pl.lidwin.remote1",
+   "family": "LetMeSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "pl.lidwin.remote2",
+   "family": "LetMeSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "pl.radeal.lms4",
+   "family": "LetMeSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "pl.spyone.agent2",
+   "family": "Spyone",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "ru.usafe.kid.unisafekids",
+   "family": "Unisafe",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "ru.usafe.u_safe",
+   "family": "Unisafe",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "ru.usafe.usafe",
+   "family": "Unisafe",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "se.vkur.clientapp",
+   "family": "Reptilicus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "seC.fqjx.sqBB",
+   "family": "OneSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "security.mobile.parental",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "service.download.app",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "stealthLight.sys",
+   "family": "MobiStealth",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "su.unisafe.unisafe",
+   "family": "Unisafe",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "sy.slvzccd",
+   "family": "AndroidPolice",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "system.framework",
+   "family": "mSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "t.tools.app",
+   "family": "TalkLog",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "tech.logsettings",
+   "family": "TalkLog",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "technic.settings",
+   "family": "TalkLog",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "tej.flashkeylogger",
+   "family": "FlashKeylogger",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "tej.flashkeyloggerpro",
+   "family": "FlashKeylogger",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "tej.flashkeylogges",
+   "family": "FlashKeylogger",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "tracker.mob.gps",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "tv.familynk",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "tv.familynl",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "update.service.android",
+   "family": "mSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "update.service.android.installer",
+   "family": "mSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "us.trackview",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "vmf.uxytqgrl",
+   "family": "AndroidPolice",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "vn.ehkfqgvn",
+   "family": "AndroidPolice",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "wosc.cwf",
+   "family": "CatWatchful",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "wosc.cwf2",
+   "family": "CatWatchful",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "xd.spy.app",
+   "family": "XDSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "yc.sysupd.client",
+   "family": "Reptilicus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "yogaworkouts.dailyyoga.yogafitness",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "packageName": "yr.tubjypbl",
+   "family": "AndroidPolice",
+   "type": "stalkerware",
+   "source": "echap"
+  }
+ ],
+ "certs": [
+  {
+   "certSha1": "1c6e171d3a6e51947df9e83946bb115ed4a41c6a",
+   "family": "AbsoluTrack",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "28393dba55f5b08294d1e54962be1648c1efb4a2",
+   "family": "AbsoluTrack",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "40159690af08a01670e3fa07a021f7b1c1437042",
+   "family": "AbsoluTrack",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "5d655f30de8b8bdabccdf660582c6369145e7a5a",
+   "family": "AbsoluTrack",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "8851279b5177ef52b0b8540ee1fced4babdfb318",
+   "family": "AbsoluTrack",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "c9be6c42b975258dea10eb6946a7986e4fe955e2",
+   "family": "AbsoluTrack",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "d1bb66a93f621a66094f28856988c7a2ae9972d0",
+   "family": "AbsoluTrack",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "0ecd5fd80682776d804715ab5b8504daf59a4b54",
+   "family": "Ahmyth",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "bca2bcb87f6e28fb403ced643311b135ca0dc0a2",
+   "family": "AiSpyer",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "f038cd90afea9c037a801ffae67df55a870879c4",
+   "family": "AiSpyer",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "219d2d7fec2b2da6e25693a75fc15d2c6f4f6e67",
+   "family": "AllTracker",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "43d45ce7bee36e449434c14973b7d285209414c7",
+   "family": "AllTracker",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "6c4e74fd002aec131f8d05852566055c349e0a54",
+   "family": "AllTracker",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "6ef8c27ebcf808ffa377a391db9892b997af16c9",
+   "family": "AllTracker",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "b6a744b0e8ae049ac0c20402ebc137b1192699a9",
+   "family": "AllTracker",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "f1912cee4b5d6c1ea4070b53b440e2f660ffcbbd",
+   "family": "AllTracker",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "f7871f09d6e58b9bea5913fb2fa879e5427725e3",
+   "family": "AllTracker",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "9eece9b4ecf4dc0c5981feacfb271e1c0a2967ff",
+   "family": "AndroidLost",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "558765849658a3821fe4054ed2c1ff6e28b4b8a0",
+   "family": "AndroidMonitor",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "92ebdb7d7c18a34705a6918b5f327ddb0e8c8452",
+   "family": "AndroidMonitor",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "16226330ebb138a5d47913151827a86567ad9cd4",
+   "family": "AndroidPolice",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "1cd94b411b5d4d2f5f525d775876ff0993b4b716",
+   "family": "AndroidPolice",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "339b5c1746a1cdea945d51bbe967c1320ae73cc4",
+   "family": "AndroidPolice",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "3ba583488f36c708025c078d9eb4bedc3918b098",
+   "family": "AndroidPolice",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "4591bd0e4cbe86fd7510f1427ba6538bb269ae4d",
+   "family": "AndroidPolice",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "5c77395f77e17f293cc8c4e3e1fdd48296ee4b28",
+   "family": "AndroidPolice",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "6a610d0211e543113efe1a82cc4d270b6a45c526",
+   "family": "AndroidPolice",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "6cc6fb667f4d178df4e9111fe96be9aeaee485ef",
+   "family": "AndroidPolice",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "85a4c4f357a99888725862c351119fbb12c45695",
+   "family": "AndroidPolice",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "970b463f5103b36326af8c8349a4106f6932835b",
+   "family": "AndroidPolice",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "b57faab701e26b4c92972442d3a428881e18441a",
+   "family": "AndroidPolice",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "bef28cc19adfbeadc95137a2bd5035b6046666e9",
+   "family": "AndroidPolice",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "dde822baf53ef55c49096e866a995464cecb8b1c",
+   "family": "AndroidPolice",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "e0fcd3e782fb859f7388e4f44a44a5d694114968",
+   "family": "AndroidPolice",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "e6f85cab3903304dc16197b7eda8f67ed6d65a1a",
+   "family": "AndroidPolice",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "ead44242a3c0a73def7976c56ac10a4530e8f67a",
+   "family": "AndroidPolice",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "ed5badbc20b1b027f5858d29dafbf66535c46db9",
+   "family": "AndroidPolice",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "56bd8eb8a20904e4766d99f6d38d87466c44b114",
+   "family": "AndroidSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "839fbbe6f3df8153bb6582247dbbc2a42864a87d",
+   "family": "AndroidSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "9f6f25ab4eb39ca27bbb22465e6fdc1fc3791c85",
+   "family": "AndroidSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "aa0458b6c035e767e61db7456cbca89cc4d42090",
+   "family": "AndroidSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "b7bb744c68fd6eb4c49298e7506bed53dc4773ff",
+   "family": "AndroidSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "c863d800b89648724cd483911fbf756f36497cc9",
+   "family": "AndroidSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "f57cacb890be22907709dde69ed3887f6943734e",
+   "family": "AndroidSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "ce94b8512390676f62f3ec61beceddde9ab5519f",
+   "family": "AntiFurtoDroid",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "c51c36fe4f1dfc0c5b8cd55f74773135c1c1e1e5",
+   "family": "AppMia",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "07525d7d2e83ce865f98e1b9c0f6095b1c29d48a",
+   "family": "AppSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "0ad33649f0d0532b5eb0a36a81712962aa79bf54",
+   "family": "AppSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "492ff617a79f6c8d80b453815cfe6586e21c5f72",
+   "family": "AppSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "9e09874197988f20db51eb6a34bfd908ac42c35b",
+   "family": "AppSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "d98c69b50c1092fe21f7cf748dc8b2f91be56b64",
+   "family": "AppSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "fb926cf2937331bb8a46e2c5280233c04da2342e",
+   "family": "AppSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "4caca12eb37b7a7f07ae380c7e1741d2c36531df",
+   "family": "BlurSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "32570ad62b2df951a67251acb49e39e96b8a43ba",
+   "family": "BosSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "159b64b29bc8842acdf8022b70730b13e288044b",
+   "family": "BrunoEspiao",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "6041f01561ec43309ccc8452719c4f515c32f3c2",
+   "family": "BrunoEspiao",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "8e38d577187544d4e0f747caef32b47fd15b07e5",
+   "family": "BrunoEspiao",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "a1aa4cd5b6cdbd906e3b27a7d1fa42ea2416adc3",
+   "family": "BrunoEspiao",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "00f618c4c43c28b107dab8f5641ad00d3a774afd",
+   "family": "Buhsam",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "71ad1f579c3dcf32aa1e00e02245d359f80c260b",
+   "family": "Bulgok",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "dbc4b607c3b07c48f40f9d184de443d651436ca5",
+   "family": "Bulgok",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "fd5e1bbc94e5609f366dd4816c975c1cf4003f40",
+   "family": "Bulgok",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "0c01aeb7346c700d02613eba513bd40e87a182f8",
+   "family": "CallSMSTracker",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "8f576beeb71ea74e5f27764917bff5b508017b68",
+   "family": "CallSMSTracker",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "5037e917539b4f31e0b92ebb7a9089c5dc567518",
+   "family": "CatWatchful",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "523c42bf2f6cbafc78be41043e8e3e3bb311cba2",
+   "family": "CatWatchful",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "68e4a16fd2b8d41e817cc5a06ba95b9ced9bd9f9",
+   "family": "CatWatchful",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "757db1c635344324b665baf056dc3e4b1d0cc39b",
+   "family": "CatWatchful",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "7688ea09ee353ed077e0a90d401881b63f115a3f",
+   "family": "CatWatchful",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "77032e80cc0ecee49b8f2f58f9999330026e0db3",
+   "family": "CatWatchful",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "783b1880ecdc5e75620a4c484e3bdbe08d6d4397",
+   "family": "CatWatchful",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "8e352f2ee18054df97c238915c0375aa13305dec",
+   "family": "CatWatchful",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "92df71db15beeab77df36fd879a89e5e0def4617",
+   "family": "CatWatchful",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "93135aba6ff4b6cfe9b06153b9bdf769aebc1d87",
+   "family": "CatWatchful",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "9fe876af76cdcb685102a38528a3a732b0872dc6",
+   "family": "CatWatchful",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "b927daca3bb3876523e2e8b1bdb56ce84b0dfff7",
+   "family": "CatWatchful",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "f18b3369f152ec3c74ec884be977b3ca0e0c996d",
+   "family": "CatWatchful",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "409b589fdeae073a94d609e2b41a6c0ea952b35a",
+   "family": "Cerberus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "52b12772c6558d6a44a2daf9e18ffae48c577ca7",
+   "family": "Cerberus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "69c28343a4d0f2156d7b56ae4616e1386173a047",
+   "family": "Cerberus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "724c6500f11737c12c0b89185a60427989656697",
+   "family": "Cerberus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "b4ed5fa9e2a9176da53324717a9b10f57191859c",
+   "family": "Cerberus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "bc693b48b7ec988e275cf9e1cdaa1447a31717d9",
+   "family": "Cerberus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "c87a87f7f5ede2d279dda0ccde55e6ab85549d70",
+   "family": "Cerberus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "f2633353631ee72f7b7a7b946fabe1ef0a339041",
+   "family": "Cerberus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "cce55d4c3e844e8a7542036d40bfbb4aa98b89d7",
+   "family": "ClevGuard",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "e48c6714dbfd2ab6e5cf85c87efd05bd8e11e6fb",
+   "family": "ClevGuard",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "71be35691a181e1524ddf83f931fbc62dc4e7ec6",
+   "family": "Cocospy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "8418703221a74c73405ad273c28cbc12444d7520",
+   "family": "Cocospy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "b4a1513c2c71f08d2ee763cd3fae585f71f268a9",
+   "family": "Cocospy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "c377adff5df116ab7297d32850ade8a8fc3f8fb9",
+   "family": "Cocospy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "cc866e79bdad431a2b1e07229b92e64808221610",
+   "family": "Cocospy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "f25d72fccb84baf7f73467fc9571024b7e274ca3",
+   "family": "Cocospy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "18cd402cc43df0bc03e9951b0f843dc4b1552dc6",
+   "family": "CouplerTracker",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "bc53cc2a9996de47bf72348f2a592dc0ebdaf06b",
+   "family": "CouplerTracker",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "07906d1fa933730b8eb44f03910c88fdac2c0135",
+   "family": "EasyLogger",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "24d3251c7a1184649211b9068820545397b112c9",
+   "family": "EasyLogger",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "35d7cf057bfa5023ce739a725ada0da1fd34d1ff",
+   "family": "EasyLogger",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "53faddaf873b7bd00e5ad9f5f05e7888a398ce70",
+   "family": "EasyLogger",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "8698564fbec700167fcc53d1aed00ffadf6bed6c",
+   "family": "EasyLogger",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "8f23e1457adc6189f6ed504a60df8896fec6d970",
+   "family": "EasyLogger",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "d15a276f181c839e0390672a43065e8d97f140e9",
+   "family": "EasyLogger",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "4a3742e0c96afb91954d613aaa637076750e5a0b",
+   "family": "EasyPhoneTrack",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "86238ec6df27dd0886b701d73397e2da99c74066",
+   "family": "EasyPhoneTrack",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "892c4f172ad3262ec398b40bbf8130c6421040a1",
+   "family": "EasyPhoneTrack",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "fc5a4ad10f0686aa8eae2c08ba13cc451cbd6037",
+   "family": "EasyPhoneTrack",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "60da6a5b04c0100dfce1213c850efbdeb0d1e8d7",
+   "family": "EspiaoAndroid",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "5f2dcc133af3e19d3935a85a3e2871856602a21d",
+   "family": "Fenced",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "340fe1f4aa4a401ad8e326907e35fb9e0c2486bd",
+   "family": "FlashKeylogger",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "0b6c1b010fbea4316eb01602f71cdd6a8f365023",
+   "family": "FlexiSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "20c940625b322c487a89b1febf6c090845b040c1",
+   "family": "FlexiSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "284e4af2e92e8e49edc2c8792d7008759813cb68",
+   "family": "FlexiSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "45decbf059864164a4bc644d3eab8127fc98238a",
+   "family": "FlexiSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "636f6fe622d3059b569c9989f3cd491607f23a5d",
+   "family": "FlexiSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "69b327860edb531ddffb1b5dbf0c24245a75f3e4",
+   "family": "FlexiSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "93385a087bb5cab96eae83a1af874e0e39b2990f",
+   "family": "FlexiSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "984f8786102d9bf26e5244bbc93733d3609948f4",
+   "family": "FlexiSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "f6422b9d4dd3c7370e3ed2879ea4dc8f463cd2a2",
+   "family": "FlexiSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "e0103bf20e95e826920a3f0f7b3bd03a899127d7",
+   "family": "FreeAndroidSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "6156db551938bb4560d4643b54527e4f169ed44f",
+   "family": "GPSTrackerLoki",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "1ebffd9fe9463b2ed24582d2846990a5abef79b9",
+   "family": "HelloSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "656cd7890ed79ce8570d1b7156c31958d5ac1606",
+   "family": "HelloSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "6b660eaaeba47793b7a1278d714669a6612bca5b",
+   "family": "HelloSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "6eb49e72d6138b4210d1ca60247d419e5660315c",
+   "family": "HelloSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "7afd651f96c7c938351396a53895c3c0704f6b96",
+   "family": "HelloSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "7f5c0d54a813ba9b87a91420ca2c3de5e7948f09",
+   "family": "HelloSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "a40d8fdc7953ad69d970ff00658eb0f58b3a052a",
+   "family": "HelloSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "cd8f39daecc7793f33d8d847a598373b8f25a7b7",
+   "family": "HelloSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "f6914f044b9385d6005dc9c50a9aecdc2349f413",
+   "family": "HelloSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "48a2190050b80f31e1e3ccfaf9909fad238d9849",
+   "family": "HighsterMobile",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "683722a1c629ad5734b93e08adfaa61775ad196f",
+   "family": "HighsterMobile",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "0e0be37d31ca21f19095fc38f9f1bef310ce227c",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "4f6ad2383dadaccf93ea5be4300571c315dbdf5b",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "5284272445ce993de601bb23cae6ba9e43e4589c",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "6144ed2e25b6f3a5fafcf914965ca071a685674b",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "64403a61f41848f987d6fd0be00392e9561a0ef7",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "afc457a96258490fbc284ee889634b5f3e325b8e",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "b6b58148f1b2198c94bde546fd2e0734ec7838d6",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "cc4a78dbe96ac1fa5977e03c97052a9a334113b4",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "e8ff1077d207e47ab4b53f275c437c0889579658",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "f21ecafcff000686e8ec090f1ecdaece08798bff",
+   "family": "Hoverwatch",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "0d025a887a1546585d9bba6f023f42b8be0274e1",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "1a6d10e15280c6a938eed9bef53a31da0ceba45a",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "272cd0bc357fa03af87940644cb8ffdecd2fddc6",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "3397c095ead93b13cc5b9979d1f3b4faef1d194c",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "35d1db3904a84793394fe5df7b678e263b1b33a0",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "5ef38d0143f601fd01aa39bfe9079e9927920208",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "6ca8c06d7dac5f5685e014ae5c4d2062f77b42d6",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "77c411957f307f6b971c7c07825ca5ea06f0e36d",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "789a24c1605f1bf2b6d64580c697bd38d9446a7e",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "8ae2267aeea0dbff7d7cc1c82e54343b1b0cfa22",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "8b187b3ebef7d1bc8e32bec78d36cbf95505a1c1",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "95d589a90971992a2038e5961b39c8b6bc77cf19",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "a2ebdd14e2ae17f52363bcb751ccbe15be5a2f8d",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "aa4f85cd7c24116bb51fa733be59290b7bb8c204",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "f575ca9980d3075cf728f2081d9ec5f910cc17e8",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "fd84821c80c1499a2446f6f7e13bf8bda6a66402",
+   "family": "KidsShield",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "340e571cb1a64e6ee384d3f8a544681459cf3f5f",
+   "family": "LetMeSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "69ee83cb3e0968b49e33849d40f7d91b0592c7db",
+   "family": "LetMeSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "8f0ead4f1da5daaf8c0f7a51096ceceef81d0c76",
+   "family": "LetMeSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "ef6bc4c13fe455cd98192e56d96317069bdf7658",
+   "family": "LetMeSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "018d06b4a5679892572cb9da44ba1a8c1e3b68a5",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "0af3219d3a9525cb4a618215db7a29cbfd9ffe78",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "114c4dc0f254efd81f0ac7f41dbe882ffdb2e127",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "18c94fab82f77f89546600f84d2d2b48a0c0b927",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "35b05acc96d02849e20d9ed3ba9cea41c2b83ffa",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "3e929db5941c185ea4fac2b0d7ba7589d40a379e",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "493812991a9a1cc7beefd45f2180cd2fc0af8913",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "50cadba5487e7c00d67c8ff0d3a952d7b62bee9a",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "53486b8f8790d1848e0842f37b5c6dfa15cd3ebb",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "6b1dc3eae0e8c59e7769a6e0a1baa1938620a191",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "6c0b8cf7f47db7a82a2c06d410690935fdd912df",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "77e86a5c583256b5a52a5aeeb70542cd1be34a99",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "8508603ae680c3bcde91e6f909bf400f6dc878b4",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "a7e75010b3709d54d52cce914af06946744f5f67",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "af113d18054a6b8de74644bce3f0ae41206b16ac",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "b0a100360b029e0b2105f60e2c8eeb9053998a7e",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "b8ca103d22c39282d7a1e8028d93333e481cca83",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "b9f546776987f0f2ff893325d2ccdf7f62f0d56e",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "dd34b4e5125f07ba50738192fbe7b745785fc15a",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "e0e02ad30f042e096a7a5654217b846ea08c02d1",
+   "family": "MeuSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "b5075ab201ee483c8ecade1bc4fc711293d6932b",
+   "family": "MobiSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "5ad2acb089f8be5112ff5125d94036983de3e8d5",
+   "family": "MobiStealth",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "fed69d6f09ae8c98dd4053c1934ccaf57d31824d",
+   "family": "MobiStealth",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "3e9b3e5190f64ba9a952b7f57942aa21ffda50ba",
+   "family": "MobileTool",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "7f11358ac560c5e90b735a21b907f1c8143353df",
+   "family": "MobileTool",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "021a3f097eda780798df5ecb16ef338c08236847",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "0568e0400308cbfc58e11a324ea233f5b2e923bf",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "09273a6004a46078991f3fba2a4868da26dbb508",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "09dcbfdb7c7262f143089c5493435ab07564fd67",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "0fb6108d34289681ba0181ed9a4350514eb07665",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "1128939e0d8b8baeab14c41aebfaa100c319ad8f",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "16254e7cbdfec82b6cce599dfce6a6e84cf25504",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "1ce722f401c3fa8fe498ff824669c0007a200aa9",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "29fffe437675d2b55512953759c40776e547592d",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "2a84b79a7e17e1f49642e8d5ea9828cfea763e8c",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "2f033070a8cd93ceac60f9e203ba33c9a9a3d226",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "35cd797d1736484786152a231920575fabc5c12a",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "377223c40330f7925bb238e3a2ac6e1be1a05749",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "3935e474cd6edacb19f24192809b337d376656f6",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "457d2470ca3e635178d224c14c0d743b7c7f9f80",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "57178ba7be0677c3143c24362fd35a9cf0e311a8",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "575a730bc2411897a318deb23b3c3cc4f63422f5",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "5f43a60bfc663fb37f419a40015495431649310b",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "6000c3f6a35c81c0ae6aca73dbf7b7d19dcdb7bc",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "6f1ce95315749ac6f377b310c0b831cf05b04c68",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "845705fb0fe177970768ce3f5241aebd99f3beee",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "85f12b25ceb58b8376f83209d8d128841132dc51",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "8a718113c6ede9473fe4bf1f29e2e807b7eb7b56",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "8a92a4f6f9fc52bc8788f17704944614c744716c",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "8b9540311c46184984b48bf9cb51f1742a8afb42",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "8ced75e875a2f11b3327a73a6dbd0b25e26533f2",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "9225c8fd380154467908ae344fbe75ce7ef996b8",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "927ca44949d7788aa86f9d7f04d7fdacecd1dfb9",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "9442f1d40fbaad7053d130986c4487d0ba5c079f",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "a4817668612688754b4905c44ab9f70c58c25cb2",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "a75b340a58545b28b7e837582259c1cc2ce21512",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "b0b09157dc34e3d20df6a92eba0014d36a27c451",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "b7322b2126b2c4f4ded940d719fe1e63fd233d35",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "b8d8c25b1cfe2829d397c8fb166895a6791a43d5",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "c656605bdb536b842319ac008fbb249d8b0a7422",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "cb6e6deb296275edf70dc71a62a75ab7b9c8db89",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "cd5724426b602c1cd0bf3bd65ef75b9021c0ec3a",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "ce3bb9701274c15d26a92c1d7d34110961eb73f1",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "d244aa1dd3d4296ce875eda2e1b0332459f7dace",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "d943998aec15b3d70da3bf00ff7bf580a41f6e4b",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "ddcf7f1032e7d9da4e3d245a5145363f69f9c393",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "e8395be2a32b62c1ba21e37663e3bf1583e00faa",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "fb2eea183c183b486b3001ec5fc4e8c906593356",
+   "family": "MobileTrackerFree",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "0dcd7c9cc6a76ad28d7d992c4ef3df2f768ea473",
+   "family": "MonitorUltra",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "718f3191938da39d3a4eac0ef0f44c70f32b0989",
+   "family": "Mrecorder",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "77142da3a865c256fcdd24e187fdceba1b4ec587",
+   "family": "Mrecorder",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "0172d7d80d2f0656711ed87c2433988bff820e3d",
+   "family": "Msafely",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "1be914194d14b3deda93ea06e0c58ecd420bb89f",
+   "family": "Msafely",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "4feaf05665d7ca7d017962cadfdb4e38cc8d79e7",
+   "family": "Msafely",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "e82ededcdc22c6fa054aa74274ab789412b1c2f5",
+   "family": "Msafely",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "d09ee9d79ff75e737429dde34fd13edfdda34e78",
+   "family": "MyCellSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "cccd74b31e53685bfa5a23ad0ae020af74689085",
+   "family": "MySpyApps",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "c7fbc97c3bd3949a6c19ff332e6cf2f2e5cee561",
+   "family": "NemoSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "e871393054ed858acb5854c0db9f674c42160344",
+   "family": "NemoSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "9ed8dd944d3eb545e1eeeeec1d8174772cf37c07",
+   "family": "NeoSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "a4e169aaf0068a1fc5f7900b7f59a438b833364c",
+   "family": "NetSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "3d4d65f3584201e74b186a90c3333c468d3c6a09",
+   "family": "Observer",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "64ac17a447eb4bcaf556b57c5c66f232c489c7a7",
+   "family": "Observer",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "85af7a95f8a95541f6b6de88a8ebc24ff1658e98",
+   "family": "Observer",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "d44524fa0d7866f1798c41c28953da899b46be65",
+   "family": "Observer",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "e906d462fa05007de06423a10539c7e7eab041cd",
+   "family": "Observer",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "e43b5671cba3f48619bf00d6e380bbc2f02a5dca",
+   "family": "OneLocator",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "0fb6643902e891c230f6e6662083442eea1f16ce",
+   "family": "OneSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "e458dc7cd8928a41865f502a884f0d51309e0bef",
+   "family": "OneSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "e7d395df3b8077c733d9be67d841fdf271f49406",
+   "family": "OneSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "14a071616d4bc37f08be865d375101f4c963777a",
+   "family": "OwnSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "ca5304e94f4bc97da9d147e76858dbf70ab8b4e6",
+   "family": "OwnSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "ccd5678ff73d6ecf4e74317166422afe67d77406",
+   "family": "PanSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "f28f3a97d25e51ab266e56d3b80f04747d242e50",
+   "family": "PhoneSheriff",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "f57cbb4cbb9834a14af675222ceca6a0d26d838e",
+   "family": "PhoneSheriff",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "5ec970bc602d0ebb2f3c7a5135e24c330b71de59",
+   "family": "PhoneSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "fbc83fd67e3b534b8b03d3b341249db3186374e2",
+   "family": "PhoneSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "8cd8fb235ea7f9b0fc308c1a59ab561c3869878c",
+   "family": "RealtimeSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "230e35a26e471352df5dbdbcf9834e0711500cb0",
+   "family": "Reptilicus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "2c08279bcc8eb16b2b31acfbd7e1d4bb28e49a87",
+   "family": "Reptilicus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "2fd8bef4081f126d4da655b40e9fc63f116dd857",
+   "family": "Reptilicus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "6d0ff787bf4534f1077d1e4bf2e18ba381d97061",
+   "family": "Reptilicus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "9256e291823da741b64cb23f7e371d0940e5272e",
+   "family": "Reptilicus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "9bd494107efed96f630d29d6e18ae4dcc47149e2",
+   "family": "Reptilicus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "b61326887306e5a65726ae6bfd1d720d2760ceff",
+   "family": "Reptilicus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "d3a7e0e542a3e1112741806ac31f341c4200fba1",
+   "family": "Reptilicus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "1e15b0d27c0551061885340a3990d52a93f646b8",
+   "family": "SMSForward",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "01e49c220a9776d4978c1d28d6c32f86d145b8ae",
+   "family": "ShadowSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "ad231a7cd57e2cef8162f4d341c3573de2b8f443",
+   "family": "ShadowSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "fe7626a8d3c38fd78ea2a729b39b943ba814f014",
+   "family": "ShadowSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "91ed4f75a763a63471e1d1d39ba012df867550d4",
+   "family": "ShadySpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "c44894ee63f2e861a6960834a21eb27169150722",
+   "family": "ShadySpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "842676b67005e6561808b650152f598035d12800",
+   "family": "SmartKeylogger",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "1988edea389d42983cec8b5f8a9c27ae49f800f9",
+   "family": "Snoopza",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "240e97a0587bf99441787ea3bcb2b2d8827564fe",
+   "family": "Snoopza",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "5e16ba998632c1c3e4d4ae707d6ee2454ed2aeb5",
+   "family": "Snoopza",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "854f7978408ea58c5b792c1c1ef9733fc2d5e813",
+   "family": "Snoopza",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "e023517b163aaae209cbd97e312752960f575d38",
+   "family": "Snoopza",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "79c395148c34f0826e04b37a6632a53a7977a1aa",
+   "family": "Spy24",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "f5c25a3b800311e8053295676adb112753e03f0b",
+   "family": "Spy24",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "b374a75f87f992a6f57cf99a24197abceb17a1e7",
+   "family": "SpyAdvice",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "38819265668eeae6ac3c6c80d1a6530eae99ad0e",
+   "family": "SpyApp",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "e3620714fb24a45614a456df1176d482bcd1b032",
+   "family": "SpyApp",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "f3e17dfdb98b1f7774a16967fd1d84d3d9d59389",
+   "family": "SpyApp",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "813a3ad37d87aa36120dfec64146c311db5f4ca9",
+   "family": "SpyEra",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "597c0169d8c27de7c6b62c2c252f9ecac0e562c4",
+   "family": "SpyHuman",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "76f6c302533751bed738d40882ac219baad65e7b",
+   "family": "SpyHuman",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "c270531a6d75eb4ea2aa0f4d6df2980afb494cb3",
+   "family": "SpyHuman",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "e169250b134e5c46c3064f166e457cdbfcc16524",
+   "family": "SpyHuman",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "e2ac495c52b9fbd49b83cfae0c167878a2f796a5",
+   "family": "SpyHuman",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "f9265164219a1c5dee4a76d66bea0c35a1fd6032",
+   "family": "SpyHuman",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "a36c70833a8a796f94ccd56b810d2a123f4f0485",
+   "family": "SpyKontrol",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "ea35fc50b3b0e0a9e5405bac2d7e58d7f9559fd0",
+   "family": "SpyKontrol",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "fb8f23c57d0afd255fd255b290b2ef6dbb2eafd8",
+   "family": "SpyKontrol",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "630bb83172b184a6571126229e2b2dca2eb4123f",
+   "family": "SpyLive360",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "73bf44a503427f7682c7136b109631e3be4114de",
+   "family": "SpyLive360",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "8ad595a53b76014b7b919ed231db372096d358e7",
+   "family": "SpyMasterPro",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "9b07a93bc509c0ae614aeaffcd6b56797cd02166",
+   "family": "SpyMasterPro",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "c8bae63357ca1dcd9b084bcc99399c96a5b67d49",
+   "family": "SpyMasterPro",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "56c8fa19250edba1a91a37f500da91fbc0657b1f",
+   "family": "SpyMug",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "219d542f901d8db85c729b0f7ae32410096077cb",
+   "family": "SpyNote",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "26af8554ee338d6969fac51bf4dac3186098056e",
+   "family": "SpyPhoneApp",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "8c017fdb2a81807ec879a8e30f4ab05d5ca02034",
+   "family": "SpyPhoneApp",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "9477420001bc79500623374ec586b054aac97bf9",
+   "family": "SpyPhoneApp",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "6f93929ab60ac760000e873cd7c56ba79a9e6cad",
+   "family": "SpyToApp",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "2cf347ea59967f7799aa2c1fdb5d711b2b93d586",
+   "family": "Spylix",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "05b23c7e9156a4c55768da27936ff2d7af09bb8f",
+   "family": "Spymie",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "123c09b261dfa0f67d817e9ba079942830c31d54",
+   "family": "Spyone",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "2441f6d331d6cfd8624346ed4b1987eae6534fa3",
+   "family": "Spyone",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "28aff3c41c0d42acbb6b73c6c08868c442088640",
+   "family": "Spyone",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "317a9577a5b2d0930d06e0d8d7427e2f8fcad29d",
+   "family": "Spyone",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "32f6e28dd3e2e61ed94446591e31f89aee3a9bd2",
+   "family": "Spyone",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "c4b56e3768543190fdbe0aa01dd628e579f5514c",
+   "family": "Spyone",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "d2a84922f8f747fd7582efef4189e06897fa8839",
+   "family": "Spyone",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "5f61beb9591adbdf9da5b141a1ef35cdc0944c8c",
+   "family": "SpyphoneMobileTracker",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "5b2265cd0f004a70a0de7483a5dd450a051f4108",
+   "family": "Stalkerware",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "795c30fad432ee48edf52b0748ba2749f0915ca3",
+   "family": "SwiftMobileSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "08acb92d02487ebc0cea42b672a631ba7ea59adf",
+   "family": "TalkLog",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "af821dd021558aedf49730d2892063bd502dea14",
+   "family": "TalkLog",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "9de8d6c6757152ec819c1a09f5665b77f72493a2",
+   "family": "TheOneSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "b6d2d36c75931cca18538b79c5de3a04ef4af777",
+   "family": "TheOneSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "d46492f02f25877e9f5d6cffa4ce99dac64d981a",
+   "family": "TheOneSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "31a6ececd97cf39bc4126b8745cd94a7c30bf81c",
+   "family": "TheTruthSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "36e6671bc4397f475a350905d9a649a5ade97bb2",
+   "family": "TheTruthSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "483716998f0c092fe82b0b12b1a4ba399d941318",
+   "family": "TheTruthSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "4ff0174bedc1d16be55ac53b98599398ac461f82",
+   "family": "TheTruthSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "56ef5244378fb6b4ef82d2b9e99bf41f7b97d93a",
+   "family": "TheTruthSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "5d7b59f3afb74d86ccd56440f99ca2fc83a23f22",
+   "family": "TheTruthSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "5e3c376b52c672c81439358de6348f25f96eaaa4",
+   "family": "TheTruthSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "917bb5b2d40ec40018541784a06285de0f50f60f",
+   "family": "TheTruthSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "b0f639b67819edbadc73b9feff2582fc58b8f115",
+   "family": "TheTruthSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "b1336a5f3a017394186563e84ae0d2649fc1697d",
+   "family": "TheTruthSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "cbda86758fbe8e5a6ab805f493aa151b1f2b95f4",
+   "family": "TheTruthSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "d667a33203776f2285eba3e826cd286356ef05d0",
+   "family": "TheTruthSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "de648a3253c16692af71141c069d15c87c3e5495",
+   "family": "TheTruthSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "e6502d8a870c3f3910ea34f5b46d20d923047580",
+   "family": "TheTruthSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "f9181c6cf9aacb3ab1092f5338c3198a8d833431",
+   "family": "TheTruthSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "ff8ccd9816b0524a58fbde1809fb227dbcdfd692",
+   "family": "TheTruthSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "bff94895a64aeb38b5278bc41b1db242cd82da62",
+   "family": "TheWiSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "a759ec34a1144dc3443a9d4c3286f9f3a4f23fb1",
+   "family": "Traccar",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "aa752803419b66bc6d5cfcd61a7c88935ffe5511",
+   "family": "Traccar",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "dae17da900e269741688cea3daf929a8d896536d",
+   "family": "Traccar",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "f4f16bdeb31aed018276b47cad9007063029fd22",
+   "family": "Traccar",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "37ace0321e8833f25bddb363ab395c81354e88a0",
+   "family": "TrackMyPhones",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "554137dee63be07ce9687c5886244954277227f5",
+   "family": "TrackMyPhones",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "68ac78a7cd660ed204b4bc3c73a3f91da1ae45fc",
+   "family": "TrackMyPhones",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "6db1f33668aa745163dfb6c5614c3800bca8d693",
+   "family": "TrackMyPhones",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "849d181e1bee5084cbe1bacba8442996a8b1f8c6",
+   "family": "TrackMyPhones",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "87ef370b8d6e3089e7f8cddd6e830b5e4c8cf60b",
+   "family": "TrackMyPhones",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "a93266e83b136cbc220062898d308213263e793a",
+   "family": "TrackMyPhones",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "b7285348b05edaeff7f032384e4f90182e1c1f27",
+   "family": "TrackMyPhones",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "ebd3713dfb02d79adc90c88de1e0b547882f5a42",
+   "family": "TrackMyPhones",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "f5a5336b28456208ef357b4630a93a91206cf21a",
+   "family": "TrackMyPhones",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "96a1f635f940d8d154fd42d550b6201b60692744",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "b14e50e56d5d483031137fd247d4a5466d0e61b4",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "cb97e71afa4665d6d28697b9197046c81e5e5d6c",
+   "family": "TrackView",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "1db0d66c1d21dd4b185d03b13d6cf620e4facbaa",
+   "family": "TrackingSmartphone",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "603881e46350999ff7a5cbd68fe6a5897c50cede",
+   "family": "TrackingSmartphone",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "665d624fd53e4d538dfe9f7a87087c513cb40506",
+   "family": "TrackingSmartphone",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "86d94a8ce736f82d834fa588f34106ae7b69d325",
+   "family": "TrackingSmartphone",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "dba6211533a354e4bbf685a2ea458ac372c4ece4",
+   "family": "Trackji",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "0387135d057aeaa0f8bcfce2afa84d9bd1fa6f30",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "0c5ab4d05a2c804d3a4d0472ceac50b89833e6e4",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "0f64b6ebb49849ac685fe5df605908594623368e",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "14ee7779b2e84a0ff1309dea72881670d78e98ab",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "1bb7f1e962c35f00be2ef97a64c753cca0993637",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "20948233c3ef1662e79850ae0ab959c4760114c2",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "26dda9b261169fb0a63a6cea5b682b7a190328b6",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "26fc20c25af99e4b6c16abad8e8d76afa55973bb",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "271ca9a77af56b94f942eda8f517e4b0fd44206c",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "2919ff38f04d757ba6fe344f1729275739f43e89",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "2b02f9708fad9017d9f709ab2c5c8b5bd0d29394",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "39ddefd8261c1946e4f3160f6a9e200f59f06c11",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "3a041a8b1cf12e01ad4aa14779c1fcca0701fe5c",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "3e4e5813ca5b9d9bb50b70fad3c201faa54b4fd5",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "4569a62308fa134a33a5ddcc065d6fdae5653435",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "4579e9e02465dac399b7a47682813f5104e5d914",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "54e4d1acda9e3071d27aa7b6470e23f75bf1380b",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "5c9031e2340478521630198f3f90e5c8d38d3b64",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "76a90b5e41fa2afe14478cda24a0ca6b4f7fc5f3",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "7d9edde23b4d3d7ac459b06ecebe8ea1350d4f8f",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "7ded7756c3dbe351a23be061e989273888414fe6",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "8c76b4444dae08ecf578af51d295836f0d9badc6",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "8d7fec36654f6b35fa89e079685d637ccee27755",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "9329632a70d41158ebab6eed27b12d8cb0d47579",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "98140cae57f4d4ca53ef81f6521e7a0fd601f6e9",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "986e5892efb97e807772698bac701f49ce9caea8",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "98e76043b54dd7cb76e0e6e384a83646f1865bae",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "a2cd01ee20e3c25575d2d9b9645a52a1fa8c36c6",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "a2ce290d98b66b577880f3d7807dc01eb7fce01b",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "adf393a6628366341ba488b85a5ae738793bfd17",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "b8c908630d7d1ed52fa4e5aec2a2bda0414f8b3f",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "bb59fc701eac40c51c9274ea6a8ee623f5002802",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "bc682a41c2aa1efffd65ce42bbe3fa967a561eec",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "ca6f27ddcbe5d7929c82f42f63ff24703a352756",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "e401c172fe10c4893a13b38b1fabaa43473e2900",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "ef8006163d09d176083936cfb068bb07a8918118",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "f5eaefdecad39b93134e859bedc7d3ed42fbe2b3",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "fd4c2144df6e431378a46eaeacc696af94de9d56",
+   "family": "Trackplus",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "01efa0c8fae43215125aca78308efb1768fb4049",
+   "family": "Tracku",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "2a1c74fffe33c7d867c7b284ffdbba4ddd024450",
+   "family": "Tracku",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "4140120093b5655cf559b2a786269cf3f82e3ae9",
+   "family": "Tracku",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "4474d3395029e6c6744a470ee5f2107dbaef16a0",
+   "family": "Tracku",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "5051413bb7c4931f5cd25260fff173739cbe0f3a",
+   "family": "Tracku",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "5407e1cc26f28d6024e0384693045aea2b24c5da",
+   "family": "Tracku",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "6f1fda1889463bfa646a950e49e121b7829a884d",
+   "family": "Tracku",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "7a55c057800823f710bf32a7d9865b300777e2d5",
+   "family": "Tracku",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "7d0f4308b87223aeeffa65060f0f752e84d363be",
+   "family": "Tracku",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "9427212b33e9d3636970eab73e2845e0dc59b5aa",
+   "family": "Tracku",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "a9a302c9606af4be4468a4fc74f7873ddada2ab0",
+   "family": "Tracku",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "bd3986483d9b962b029d65bf34bf4b7c568ff204",
+   "family": "Tracku",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "feef07ea18ba2ef7b75ad311f45a45ab4c1e8f0e",
+   "family": "Tracku",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "20ab40acc2822a34ec199622cdca9d7a63bb302b",
+   "family": "Unisafe",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "41862c48d4bbc2a83db3ce6eba0d0c53e3d882b6",
+   "family": "Unisafe",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "a519ef2b8c4e73a097065b322687c9d38ded610c",
+   "family": "Unisafe",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "b5895930053256d408de74b66ba132b73cb21527",
+   "family": "Unisafe",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "fcb6f780ea8f2fe7249f66c6348572bdbd54f576",
+   "family": "Unisafe",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "2e104c33c8da4db32e59a45701d8e0c4cad16bd3",
+   "family": "VIPTrack",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "437940a417b58b1c2cdb85ede4d37c3de6efdc95",
+   "family": "VIPTrack",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "5a73c8fe7cba5c9e70b0df69b3a111c42a10b215",
+   "family": "VIPTrack",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "35e90a29262f1e6cc25b6e483dec67161513de30",
+   "family": "WebWatcher",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "4e6b680ef3b588ef53097bc7cefb778833b8a475",
+   "family": "WebWatcher",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "60277e8ce202d8023f2ecc86f1726a50d9990576",
+   "family": "WebWatcher",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "ad62cbb4bd298cf69cda40997c3e5d70112d7161",
+   "family": "WebWatcher",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "b9d5baedcf0c711317e8b6e54d60f0a5edee9517",
+   "family": "WebWatcher",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "e689432f7c2a39379bd64cb0bd2a6028f3a666dd",
+   "family": "WebWatcher",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "fc786b8f918655d45245c685a471bd57f02fb366",
+   "family": "WebWatcher",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "f8fc21d0709c3c0a3e4fba81d24ab50979f25c19",
+   "family": "WheresMyDroid",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "9b48840cbf93379410172b4b85989624d2b33d59",
+   "family": "WiseMo",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "bb5e2c0e8dfdc54730c1e9b48754977e7dbcccf9",
+   "family": "WtSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "06a49fe1347c7d2e596df2f08b8c235c00975af8",
+   "family": "XDSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "7a22eb86fd8d817ed7bfaa03e7a280a03af20779",
+   "family": "XDSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "c276c3b087207c9d3ceeda766c01e0bdef7eac71",
+   "family": "XNSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "9bce25527ff174a4ad6cde233b17038641a5eef9",
+   "family": "Xnore",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "473f919a69bbad3457af2f0e3afc34e513f103f1",
+   "family": "bark",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "b7b561250288c8bb44932b591b5451d852a95109",
+   "family": "eagleSPY",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "0c422f0025f866c311df61a7549fcd519683898d",
+   "family": "iKeyMonitor",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "4dad108f915e237ca2834fac70c077ad8105e804",
+   "family": "iKeyMonitor",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "786325ab3e614f868ca2a7f2f0e75ec76a047311",
+   "family": "iKeyMonitor",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "9284cb43b87e9f9c77da509f1672e884bd6ca876",
+   "family": "iKeyMonitor",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "98ed5841256a44fb1525fe154c0516aced82fff3",
+   "family": "iKeyMonitor",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "acb2ca50376456fd81b5c6c19cf6d717cfbb888b",
+   "family": "iKeyMonitor",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "b8f5fdfae5920c4cfb6ace214d39327f299fa76d",
+   "family": "iKeyMonitor",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "c1d83f5ffe3ec319ff103ec7346cddf218b5634d",
+   "family": "iKeyMonitor",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "f747f0bbef33ffee6afc4e7cfa03b28215985f24",
+   "family": "iKeyMonitor",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "3ea68714ae224b0c0eeed64a14b11d3983c3d6f8",
+   "family": "iMonitorSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "5c5ef3dfe98b02251a6ec82609f22a092562afee",
+   "family": "iMonitorSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "bfc4c15e35e3506095b42e2b428e4016b1ffa1ab",
+   "family": "iMonitorSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "002dd372c94e80600c7c60192cbd701a3c3b87ee",
+   "family": "jjspy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "34b791b5d35a874d189202eea1fa99188f58a4c1",
+   "family": "jjspy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "4af16661fc885f7cc84358ccb8f272308436d5e3",
+   "family": "jjspy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "6dfb725019c7784b400d940daaedaed18c5b898b",
+   "family": "jjspy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "933c19015525266982ac6d830cb6b3d25079777b",
+   "family": "jjspy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "b8fcbca563b1cd0e79cac595002422c2e54072b7",
+   "family": "jjspy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "cf627144481d3f1dcfbb6cf12291c540ae325fbe",
+   "family": "jjspy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "d3e6a092741cba59be9308fba72df887eab184fd",
+   "family": "jjspy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "d8418b279414687729d37b34e53ab75d502b9f73",
+   "family": "jjspy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "ee35e2740576480486307c991c762a3fba8da46d",
+   "family": "jjspy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "021985cea754d8e58d538d2fedff6b1565a6b45b",
+   "family": "mSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "1ecc7f67bbd1bfab97addcb05a496bca7b6b135f",
+   "family": "mSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "3930b621f30d13d24692cbbbbc67c59f92f1c9bd",
+   "family": "mSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "3e1a6646c93a7423a25104a88da5bece2f35eff0",
+   "family": "mSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "5eec898f0dbbd70a9b33dd16ee5ff06b6de26ea6",
+   "family": "mSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "7ffe6da96346fee822e1f791176cd6970a1dc770",
+   "family": "mSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "cb28adfd818fbffdf5542f2efc5140d596ee957e",
+   "family": "mSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "fe821a533bdc31822d9eb5f98243eb16917c8ee7",
+   "family": "mSpy",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "20f092bec76c406223a7943371a1dbbb5bf66c13",
+   "family": "pcTattletale",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "934a3c0dc8912c4f2f8620f666fc7621bd7b97b8",
+   "family": "pcTattletale",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "575f8e8a04a5967e78bc5b5a3e31fdacf42f4fb1",
+   "family": "uMobix",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "6696449aa96eba57cdf4707f0f84274958be4523",
+   "family": "uMobix",
+   "type": "stalkerware",
+   "source": "echap"
+  },
+  {
+   "certSha1": "f4e6da34f0071aeb70010ebb69875e5212d69140",
+   "family": "uMobix",
+   "type": "stalkerware",
+   "source": "echap"
+  }
+ ],
+ "heuristic": {
+  "minScore": 4,
+  "weights": {
+   "hiddenLauncherIcon": 2,
+   "deviceAdmin": 1,
+   "accessibilityService": 2,
+   "notificationListener": 1,
+   "locationPermission": 1,
+   "smsPermission": 1,
+   "callLogPermission": 1,
+   "recordAudioPermission": 1,
+   "notFromStore": 1
+  },
+  "description": "Score = sum of weights of matching facts. A score >= minScore yields an ATTENTION finding with HIGH severity and the stalkerware safety guidance. A known package-name or signing-certificate match yields the same finding with high confidence. System apps are never scored or matched."
+ }
 }

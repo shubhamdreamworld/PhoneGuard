@@ -12,6 +12,7 @@
     <string name="action_allow">अनुमति दें</string>
     <string name="action_back">वापस</string>
     <string name="action_cancel">रद्द करें</string>
+    <string name="action_ok">ठीक है</string>
     <string name="action_clear">साफ़ करें</string>
     <string name="action_delete">हटाएँ</string>
     <string name="action_export">इतिहास JSON में निर्यात करें</string>
@@ -338,6 +339,24 @@
     <string name="event_db_version_detail">अब डेटाबेस v%1$s उपयोग में</string>
     <string name="export_ok">इतिहास निर्यात हुआ।</string>
     <string name="export_error">निर्यात विफल।</string>
+    <string name="action_import">इतिहास आयात करें</string>
+    <string name="export_dialog_title">इतिहास निर्यात</string>
+    <string name="export_dialog_body">PhoneGuard की सारी जानकारी (स्कैन, बदलाव, अनुमति घटनाएँ, ऐप, संदेश जाँच) आपकी चुनी फ़ाइल में लिखी जाएगी। एन्क्रिप्ट (AES-256-GCM) करने के लिए पासफ़्रेज़ सेट करें; सादे JSON के लिए खाली छोड़ें।</string>
+    <string name="export_passphrase">पासफ़्रेज़ (वैकल्पिक)</string>
+    <string name="export_passphrase_hint">कम से कम 8 अक्षर। भूला हुआ पासफ़्रेज़ किसी भी तरह वापस नहीं मिल सकता।</string>
+    <string name="export_encrypted">एन्क्रिप्टेड निर्यात करें</string>
+    <string name="export_plain">सादा JSON निर्यात करें</string>
+    <string name="export_ok_encrypted">एन्क्रिप्टेड इतिहास निर्यात हुआ।</string>
+    <string name="import_dialog_title">इतिहास आयात</string>
+    <string name="import_passphrase_body">यह फ़ाइल एन्क्रिप्टेड है। निर्यात के समय इस्तेमाल किया गया पासफ़्रेज़ डालें।</string>
+    <string name="import_wrong_passphrase">गलत पासफ़्रेज़ या फ़ाइल क्षतिग्रस्त है।</string>
+    <string name="import_passphrase">पासफ़्रेज़</string>
+    <string name="import_preview_body">PhoneGuard %1$s से, %2$s को निर्यात।\n\n%3$d स्कैन · %4$d बदलाव घटनाएँ · %5$d अनुमति घटनाएँ · %6$d संदेश जाँच।\n\nपहले से मौजूद पंक्तियाँ छोड़ दी जाएँगी। ऐप सूची और वर्तमान नतीजे बहाल नहीं होते; अगला स्कैन उन्हें फ़ोन से दोबारा बनाता है।</string>
+    <string name="import_preview_empty">इस फ़ाइल में आयात करने के लिए कोई इतिहास नहीं है।</string>
+    <string name="import_invalid">यह PhoneGuard निर्यात फ़ाइल नहीं है।</string>
+    <string name="import_done">%1$d पंक्तियाँ आयात हुईं।</string>
+    <string name="action_import_confirm">आयात करें</string>
+    <string name="action_unlock">खोलें</string>
 
     <string name="smishing_title">संदेश जाँचें</string>
     <string name="smishing_intro">SMS, WhatsApp संदेश या लिंक पेस्ट करें। जाँच इसी फ़ोन पर होती है; कुछ अपलोड नहीं होता।</string>
@@ -380,6 +399,8 @@
     <string name="settings_scan_time">पसंदीदा समय: %1$s</string>
     <string name="settings_notifications">नए नतीजों की सूचना दें</string>
     <string name="settings_notifications_body">केवल जब स्कैन में कुछ नया मिले। गंभीर नतीजे उच्च-प्राथमिकता चैनल पर; बाकी सब मौन।</string>
+    <string name="settings_weekly_digest">साप्ताहिक सार</string>
+    <string name="settings_weekly_digest_body">हफ़्ते में एक मौन सार: नए नतीजे, अनुमति अनुदान और इंस्टॉल, चार्जिंग के दौरान। कोई फ़ैसला नहीं, हफ़्ते में एक से ज़्यादा बार कभी नहीं।</string>
     <string name="settings_system_notifications">सिस्टम नोटिफिकेशन सेटिंग्स</string>
     <string name="settings_protection">सुरक्षा</string>
     <string name="settings_listener">आने वाले संदेश स्वतः जाँचें</string>
@@ -443,9 +464,12 @@
     <string name="db_permission_texts">अनुमति व्याख्याएँ</string>
     <string name="db_entries">%1$d प्रविष्टियाँ</string>
     <string name="db_entries_seed">%1$d प्रविष्टियाँ (सीड डेटाबेस)</string>
+    <string name="db_entries_certs">%1$d पैकेज · %2$d प्रमाणपत्र</string>
+    <string name="db_stalkerware_source">स्टॉकरवेयर सूची का स्रोत</string>
+    <string name="db_stalkerware_source_body">पैकेज नाम और साइनिंग-प्रमाणपत्र फ़िंगरप्रिंट Echap की “Stalkerware Indicators of Compromise” सूची (github.com/AssoEchap/stalkerware-indicators) से, लाइसेंस CC-BY 4.0, %1$d परिवार, %2$s को लिया गया। इसके रखवाले चेतावनी देते हैं कि सूची अपूर्ण है: कोई मेल न मिलना कभी भी स्टॉकरवेयर न होने का मतलब नहीं। वेबसाइट और सर्वर संकेतक छोड़ दिए गए क्योंकि PhoneGuard कभी नेटवर्क नहीं छूता।</string>
     <string name="db_triage_model">ट्राइएज मॉडल</string>
     <string name="db_triage_model_body">v1.0 व्याख्या-योग्य नियम इंजन (scam_rules.json) उपयोग करता है। “समीक्षा चाहिए” अस्वीकृति बैंड वाला ऑन-डिवाइस मशीन-लर्निंग मॉडल भविष्य के संस्करण के लिए ड्रॉप-इन विकल्प के रूप में डिज़ाइन है; इस संस्करण में कोई मॉडल नहीं है और कोई निर्णय अनुमान से नहीं दिया जाता।</string>
-    <string name="db_seed_explainer">“सीड डेटाबेस” का मतलब सूची में केवल उद्धरण-योग्य सार्वजनिक स्रोत वाली प्रविष्टियाँ हैं, और इस रिलीज़ में वह संख्या शून्य है। PhoneGuard सिग्नेचर नहीं बनाएगा। v1.0 में पहचान नियम इंजन, डिवाइस जाँचों और ट्रैकर सूची पर आधारित है।</string>
+    <string name="db_seed_explainer">“सीड डेटाबेस” का मतलब सूची में केवल उद्धरण-योग्य सार्वजनिक स्रोत वाली प्रविष्टियाँ स्वीकार होती हैं, और APK-हैश सिग्नेचर के लिए वह संख्या अभी भी शून्य है: PhoneGuard सिग्नेचर नहीं बनाएगा। पहचान नियम इंजन, डिवाइस जाँचों, ट्रैकर सूची और 1.2.0 से Echap स्टॉकरवेयर सूची पर आधारित है।</string>
 
     <string name="licences_intro">PhoneGuard निम्न ओपन-सोर्स सॉफ़्टवेयर पर बना है।</string>
     <string name="licences_apache_note">Apache License, Version 2.0 के अंतर्गत लाइसेंस प्राप्त। लाइसेंस की प्रति http://www.apache.org/licenses/LICENSE-2.0 पर उपलब्ध है।</string>
@@ -465,10 +489,30 @@
     <string name="channel_status_desc">मौन प्रगति और नए गैर-गंभीर नतीजे।</string>
     <string name="channel_advisory">संदेश सलाह</string>
     <string name="channel_advisory_desc">स्वचालित संदेश जाँच के नतीजे (ऑप्ट-इन)।</string>
+    <string name="channel_digest">साप्ताहिक सार</string>
+    <string name="channel_digest_desc">फ़ोन पर क्या बदला, उसका हफ़्ते में एक मौन सार।</string>
+    <string name="digest_title">PhoneGuard पर आपका हफ़्ता</string>
+    <string name="digest_review">देखने लायक: %1$s</string>
     <string name="notif_critical_title">गंभीर नतीजा</string>
     <string name="notif_attention_title">नया नतीजा</string>
     <plurals name="notif_new_findings">
         <item quantity="one">%1$d नई चीज़ पर आपके ध्यान की ज़रूरत है</item>
         <item quantity="other">%1$d नई चीज़ों पर आपके ध्यान की ज़रूरत है</item>
+    </plurals>
+    <plurals name="digest_findings">
+        <item quantity="one">%1$d नया नतीजा</item>
+        <item quantity="other">%1$d नए नतीजे</item>
+    </plurals>
+    <plurals name="digest_grants">
+        <item quantity="one">%1$d अनुमति दी गई</item>
+        <item quantity="other">%1$d अनुमतियाँ दी गईं</item>
+    </plurals>
+    <plurals name="digest_installs">
+        <item quantity="one">%1$d ऐप इंस्टॉल हुआ</item>
+        <item quantity="other">%1$d ऐप इंस्टॉल हुए</item>
+    </plurals>
+    <plurals name="digest_hidden">
+        <item quantity="one">%1$d ऐप ने अपना आइकन छुपाया</item>
+        <item quantity="other">%1$d ऐप ने अपना आइकन छुपाया</item>
     </plurals>
 </resources>

@@ -14,6 +14,7 @@
     <string name="action_allow">Allow</string>
     <string name="action_back">Back</string>
     <string name="action_cancel">Cancel</string>
+    <string name="action_ok">OK</string>
     <string name="action_clear">Clear</string>
     <string name="action_delete">Delete</string>
     <string name="action_export">Export history as JSON</string>
@@ -373,6 +374,24 @@
     <string name="event_db_version_detail">Now using database v%1$s</string>
     <string name="export_ok">History exported.</string>
     <string name="export_error">Export failed.</string>
+    <string name="action_import">Import history</string>
+    <string name="export_dialog_title">Export history</string>
+    <string name="export_dialog_body">Everything PhoneGuard knows (scans, changes, permission events, apps, message checks) is written to a file you choose. Set a passphrase to encrypt it (AES-256-GCM); leave it empty for plain JSON.</string>
+    <string name="export_passphrase">Passphrase (optional)</string>
+    <string name="export_passphrase_hint">At least 8 characters. Nothing can recover a forgotten passphrase.</string>
+    <string name="export_encrypted">Export encrypted</string>
+    <string name="export_plain">Export plain JSON</string>
+    <string name="export_ok_encrypted">Encrypted history exported.</string>
+    <string name="import_dialog_title">Import history</string>
+    <string name="import_passphrase_body">This file is encrypted. Enter the passphrase used when it was exported.</string>
+    <string name="import_wrong_passphrase">Wrong passphrase or damaged file.</string>
+    <string name="import_passphrase">Passphrase</string>
+    <string name="import_preview_body">From PhoneGuard %1$s, exported %2$s.\n\n%3$d scan runs · %4$d change events · %5$d permission events · %6$d message checks.\n\nRows already present are skipped. The app list and current findings are not restored; the next scan rebuilds them from the phone.</string>
+    <string name="import_preview_empty">This file contains no history to import.</string>
+    <string name="import_invalid">This is not a PhoneGuard export file.</string>
+    <string name="import_done">Imported %1$d rows.</string>
+    <string name="action_import_confirm">Import</string>
+    <string name="action_unlock">Unlock</string>
 
     <!-- Smishing -->
     <string name="smishing_title">Check a message</string>
@@ -417,6 +436,8 @@
     <string name="settings_scan_time">Preferred time: %1$s</string>
     <string name="settings_notifications">Notify about new findings</string>
     <string name="settings_notifications_body">Only when a scan finds something new. Critical findings use a high-priority channel; everything else is silent.</string>
+    <string name="settings_weekly_digest">Weekly digest</string>
+    <string name="settings_weekly_digest_body">One silent summary a week of new findings, permission grants and installs, posted while charging. Never a verdict, never more than once a week.</string>
     <string name="settings_system_notifications">System notification settings</string>
     <string name="settings_protection">Protection</string>
     <string name="settings_listener">Check incoming messages automatically</string>
@@ -482,9 +503,12 @@
     <string name="db_permission_texts">Permission explanations</string>
     <string name="db_entries">%1$d entries</string>
     <string name="db_entries_seed">%1$d entries (seed database)</string>
+    <string name="db_entries_certs">%1$d packages · %2$d certificates</string>
+    <string name="db_stalkerware_source">Stalkerware list source</string>
+    <string name="db_stalkerware_source_body">Package names and signing-certificate fingerprints from the Echap “Stalkerware Indicators of Compromise” list (github.com/AssoEchap/stalkerware-indicators), licence CC-BY 4.0, %1$d families, retrieved %2$s. Its maintainers warn the list is incomplete: no match never means no stalkerware. Website and server indicators were left out because PhoneGuard never touches the network.</string>
     <string name="db_triage_model">Triage model</string>
     <string name="db_triage_model_body">v1.0 uses an explainable rule engine (scam_rules.json). An on-device machine-learning model with a “needs review” rejection band is designed as a drop-in replacement for a future release; no model ships in this version and no verdict is guessed.</string>
-    <string name="db_seed_explainer">“Seed database” means the list contains only entries with a citable public source, and in this release that number is zero. PhoneGuard will not invent signatures. Detection in v1.0 relies on the rule engine, the device checks and the tracker list.</string>
+    <string name="db_seed_explainer">“Seed database” means the list accepts only entries with a citable public source, and for APK-hash signatures that number is still zero: PhoneGuard will not invent signatures. Detection relies on the rule engine, the device checks, the tracker list and, since 1.2.0, the Echap stalkerware list.</string>
 
     <!-- Licences -->
     <string name="licences_intro">PhoneGuard is built on the following open-source software.</string>
@@ -507,10 +531,30 @@
     <string name="channel_status_desc">Silent progress and new non-critical findings.</string>
     <string name="channel_advisory">Message advisories</string>
     <string name="channel_advisory_desc">Results of automatic message checks (opt-in).</string>
+    <string name="channel_digest">Weekly digest</string>
+    <string name="channel_digest_desc">One silent summary per week of what changed on the phone.</string>
+    <string name="digest_title">Your week on PhoneGuard</string>
+    <string name="digest_review">Worth a look: %1$s</string>
     <string name="notif_critical_title">Critical finding</string>
     <string name="notif_attention_title">New finding</string>
     <plurals name="notif_new_findings">
         <item quantity="one">%1$d new item needs your attention</item>
         <item quantity="other">%1$d new items need your attention</item>
+    </plurals>
+    <plurals name="digest_findings">
+        <item quantity="one">%1$d new finding</item>
+        <item quantity="other">%1$d new findings</item>
+    </plurals>
+    <plurals name="digest_grants">
+        <item quantity="one">%1$d permission granted</item>
+        <item quantity="other">%1$d permissions granted</item>
+    </plurals>
+    <plurals name="digest_installs">
+        <item quantity="one">%1$d app installed</item>
+        <item quantity="other">%1$d apps installed</item>
+    </plurals>
+    <plurals name="digest_hidden">
+        <item quantity="one">%1$d app hid its icon</item>
+        <item quantity="other">%1$d apps hid their icon</item>
     </plurals>
 </resources>

@@ -194,6 +194,10 @@ interface ChangeEventDao {
     @Query("SELECT * FROM change_events ORDER BY at DESC")
     suspend fun getAll(): List<ChangeEventEntity>
 
+    /** Events at or after [since], oldest first; used by the weekly digest. */
+    @Query("SELECT * FROM change_events WHERE at >= :since ORDER BY at ASC")
+    suspend fun since(since: Long): List<ChangeEventEntity>
+
     @Query("DELETE FROM change_events WHERE at < :before")
     suspend fun prune(before: Long)
 
