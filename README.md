@@ -151,3 +151,7 @@ What remains can only be observed on hardware:
 8. New in 1.2.0: the weekly digest firing under WorkManager's charging + battery constraints after seven days; the SAF
    export/import round trip with a real document provider; a known stalkerware sample (or a test APK renamed to a
    listed package id, e.g. `com.lsdroid.cerberus`) producing the CRITICAL finding with the Echap source line.
+
+## Licence
+
+Meera Ventures' own code is under the MIT License (see LICENSE). Libraries it uses keep their own licences. `stalkerware.json` is from AssoEchap/stalkerware-indicators, CC-BY 4.0.
